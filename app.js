@@ -2000,7 +2000,7 @@ function renderSidebar() {
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
         <div class="brand-mark"><img src="assets/studenthub-mark.svg" alt="StudentHub logo" /></div>
-        <div class="brand-text"><strong>StudentHub</strong><span>CNA Student Hub</span></div>
+        <div class="brand-text"><strong>StudentHub</strong><span>Healthcare Learning Platform</span></div>
       </div>
       <nav class="sidebar-nav">
         <div class="nav-section-label">WORKSPACE</div>
