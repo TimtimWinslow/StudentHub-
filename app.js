@@ -2072,7 +2072,7 @@ function renderSidebar() {
       <div class="sidebar-footer">
         <div class="sidebar-user">
           <div class="avatar">${escapeHtml(getInitials(getDisplayName()))}</div>
-          <div class="sidebar-user-info"><strong>${escapeHtml(getDisplayName())}</strong><span class="role-badge ${state.isAdmin ? "admin" : "student"}">${state.isAdmin ? "🛡️ Administrator" : "🎓 Student"}</span></div>
+          <div class="sidebar-user-info"><strong>${escapeHtml(getDisplayName())}</strong><span class="role-badge ${state.isAdmin ? "admin" : "student"}">${escapeHtml(getUserRole())}</span></div>
         </div>
       </div>
     </aside>
@@ -2090,7 +2090,7 @@ function navButton(page, icon, label) {
       data-page="${escapeHtml(page)}"
     >
       <span class="nav-icon">
-        ${icon}
+        ${iconSvg(page)}
       </span>
 
       <span>
@@ -2287,7 +2287,7 @@ function renderTopbar() {
 
       <div class="topbar-actions">
 
-        <button class="topbar-search-button" id="topbar-search-button" title="Search StudentHub" aria-label="Search StudentHub" type="button">🔎 <span>Search</span></button>
+        <button class="topbar-search-button" id="topbar-search-button" title="Search StudentHub" aria-label="Search StudentHub" type="button">${iconSvg("search")} <span>Search</span></button>
 
         <button
           class="topbar-icon-button"
@@ -2335,7 +2335,7 @@ function renderTopbar() {
             )}
           </span>
 
-          <span class="account-role-badge role-badge ${state.isAdmin ? "admin" : "student"}">${state.isAdmin ? "🛡️ Admin" : "🎓 Student"}</span>
+          <span class="account-role-badge role-badge ${state.isAdmin ? "admin" : "student"}">${escapeHtml(getUserRole())}</span>
 
           <span class="account-chevron">
             ⌄
@@ -2783,36 +2783,23 @@ function renderHome() {
   return `
     <section class="page">
 
-      <div class="page-header home-header">
-
-        <div>
-
-          <p class="eyebrow">
-            STUDENTHUB
-          </p>
-
-          <h1>
-            ${escapeHtml(
-              getGreeting()
-            )},
-            ${escapeHtml(
-              getDisplayName()
-            )} 👋
-          </h1>
-
-          <p>
-            Learn. Practice. Grow your healthcare career.
-          </p>
-
+      <div class="learning-welcome">
+        <div class="learning-welcome-copy">
+          <span class="eyebrow">YOUR LEARNING SPACE</span>
+          <h1>${escapeHtml(getGreeting())}, ${escapeHtml(getDisplayName())}</h1>
+          <p>Build knowledge. Strengthen skills. Keep moving forward.</p>
+          <div class="learning-welcome-meta"><span class="learning-role-pill">${iconSvg("profile",15)} ${escapeHtml(getUserRole())}</span><span class="learning-meta-dot"></span><span>Healthcare education, all in one place</span></div>
         </div>
-
+        <div class="learning-welcome-mark" aria-hidden="true"><img src="assets/studenthub-mark.svg" alt=""></div>
       </div>
 
-      <div class="home-quick-actions" aria-label="Academic shortcuts">
-        <button type="button" class="home-shortcut shortcut-featured" data-page="progress"><span class="home-shortcut-icon">▦</span><span><strong>Academic Overview</strong><small>Average, GPA & chapter progress</small></span><span class="shortcut-arrow">↗</span></button>
-        <button type="button" class="home-shortcut" data-page="gradebook"><span class="home-shortcut-icon">▤</span><span><strong>Gradebook</strong><small>Review every score</small></span><span class="shortcut-arrow">↗</span></button>
-        <button type="button" class="home-shortcut" data-page="analytics"><span class="home-shortcut-icon">⌁</span><span><strong>Analytics</strong><small>Explore score trends</small></span><span class="shortcut-arrow">↗</span></button>
-        <button type="button" class="home-shortcut" data-page="reports"><span class="home-shortcut-icon">▧</span><span><strong>Reports</strong><small>Print or export results</small></span><span class="shortcut-arrow">↗</span></button>
+      <div class="learning-section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Your learning workspace</h2></div><span class="learning-section-note">Everything you need to keep progressing</span></div>
+
+      <div class="home-quick-actions" aria-label="Learning shortcuts">
+        <button type="button" class="home-shortcut shortcut-featured" data-page="progress"><span class="home-shortcut-icon">${iconSvg("progress",22)}</span><span><strong>Academic Overview</strong><small>Average, GPA & chapter progress</small></span><span class="shortcut-arrow">↗</span></button>
+        <button type="button" class="home-shortcut" data-page="gradebook"><span class="home-shortcut-icon">${iconSvg("gradebook",22)}</span><span><strong>Gradebook</strong><small>Review every score</small></span><span class="shortcut-arrow">↗</span></button>
+        <button type="button" class="home-shortcut" data-page="analytics"><span class="home-shortcut-icon">${iconSvg("analytics",22)}</span><span><strong>Analytics</strong><small>Explore score trends</small></span><span class="shortcut-arrow">↗</span></button>
+        <button type="button" class="home-shortcut" data-page="reports"><span class="home-shortcut-icon">${iconSvg("reports",22)}</span><span><strong>Reports</strong><small>Print or export results</small></span><span class="shortcut-arrow">↗</span></button>
       </div>
       <div class="home-grid">
 
