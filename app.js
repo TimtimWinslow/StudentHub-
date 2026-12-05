@@ -178,7 +178,15 @@ function getGreeting() {
 }
 
 function getUserRole() {
-  return state.isAdmin ? "Administrator" : "Student";
+  if (state.isAdmin) return "Administrator";
+  const accountType = state.profile?.account_type || state.user?.user_metadata?.account_type;
+  const labels = {
+    student: "Student",
+    professional: "Healthcare Professional",
+    educator: "Educator",
+    organization: "Organization"
+  };
+  return labels[accountType] || "Learner";
 }
 
 function getDisplayName() {
@@ -529,7 +537,7 @@ async function handleResendConfirmation() {
   }
 }
 
-async function signUp(fullName, email, password) {
+async function signUp(fullName, email, password, accountType, profession) {
   if (!supabaseClient) {
     throw new Error("Supabase is not initialized.");
   }
@@ -543,7 +551,9 @@ async function signUp(fullName, email, password) {
     options: {
       data: {
         full_name: fullName,
-        display_name: fullName
+        display_name: fullName,
+        account_type: accountType,
+        profession
       },
       emailRedirectTo: window.location.origin
     }
@@ -667,7 +677,7 @@ function renderLogin() {
           <div>
             <h1>StudentHub</h1>
             <p>
-              Your CNA class. Your progress. Your community.
+              Healthcare education for every stage of your career.
             </p>
           </div>
         </div>
@@ -776,18 +786,47 @@ function renderSignUp() {
           <div class="auth-logo-mark"><img src="assets/studenthub-mark.svg" alt="StudentHub logo" /></div>
           <div>
             <h1>StudentHub</h1>
-            <p>Your CNA class. Your progress. Your community.</p>
+            <p>Healthcare education for every stage of your career.</p>
           </div>
         </div>
 
         <div class="auth-heading">
           <h2>Create your account</h2>
-          <p>Join your CNA class on StudentHub.</p>
+          <p>Choose your learning path and build your healthcare knowledge.</p>
         </div>
 
         <form id="signup-form">
           <label class="field-label">Full name</label>
           <input id="signup-name" class="text-input" type="text" autocomplete="name" placeholder="Your full name" required />
+
+          <label class="field-label" for="signup-account-type">I am joining as</label>
+          <select id="signup-account-type" class="text-input" required>
+            <option value="student">Student / Trainee</option>
+            <option value="professional">Working Healthcare Professional</option>
+            <option value="educator">Educator / Instructor</option>
+            <option value="organization">Healthcare Organization</option>
+          </select>
+
+          <label class="field-label" for="signup-profession">Profession or field</label>
+          <select id="signup-profession" class="text-input" required>
+            <option value="">Select your profession</option>
+            <option value="cna">CNA / Nursing Assistant</option>
+            <option value="lpn_lvn">LPN / LVN</option>
+            <option value="rn">Registered Nurse (RN)</option>
+            <option value="aprn">Advanced Practice Nurse (APRN)</option>
+            <option value="emt_paramedic">EMT / Paramedic</option>
+            <option value="medical_assistant">Medical Assistant</option>
+            <option value="patient_care_technician">Patient Care Technician</option>
+            <option value="medication_aide">Medication Aide / Med Tech</option>
+            <option value="phlebotomy">Phlebotomy</option>
+            <option value="radiology_imaging">Radiology / Medical Imaging</option>
+            <option value="laboratory">Laboratory / Clinical Laboratory</option>
+            <option value="therapy_rehabilitation">Therapy / Rehabilitation</option>
+            <option value="respiratory_therapy">Respiratory Therapy</option>
+            <option value="pharmacy">Pharmacy</option>
+            <option value="other_healthcare">Other Healthcare Field</option>
+            <option value="exploring">Exploring Healthcare</option>
+          </select>
 
           <label class="field-label">Email</label>
           <input id="signup-email" class="text-input" type="email" autocomplete="email" placeholder="you@example.com" required />
@@ -821,6 +860,8 @@ async function handleSignUp(event) {
 
   const fullName = $("#signup-name")?.value.trim();
   const email = $("#signup-email")?.value.trim();
+  const accountType = $("#signup-account-type")?.value || "student";
+  const profession = $("#signup-profession")?.value || "";
   const password = $("#signup-password")?.value || "";
   const confirm = $("#signup-confirm")?.value || "";
   const message = $("#signup-message");
@@ -828,7 +869,7 @@ async function handleSignUp(event) {
 
   if (message) message.textContent = "";
 
-  if (!fullName || !email || !password || !confirm) {
+  if (!fullName || !email || !profession || !password || !confirm) {
     if (message) message.textContent = "Please complete every field.";
     return;
   }
@@ -849,7 +890,7 @@ async function handleSignUp(event) {
   }
 
   try {
-    const data = await signUp(fullName, email, password);
+    const data = await signUp(fullName, email, password, accountType, profession);
 
     if (data?.session?.user) {
       state.user = data.session.user;
