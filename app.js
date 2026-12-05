@@ -115,6 +115,10 @@ const state = {
 function iconSvg(name, size = 20) {
   const paths = {
     home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    catalog: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5V22M8 7h8M8 11h8M8 15h5"/>',
+    "my-learning": '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
+    assessments: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5h6M8 10h8M8 14h5M8 17h3"/>',
+    credentials: '<circle cx="12" cy="9" r="6"/><path d="m8 14-1 8 5-3 5 3-1-8M10 9l1.3 1.3L14.5 7"/>',
     notifications: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
     messages: '<path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9.8 9.8 0 0 1-4-.8L3 21l1.8-4.3A8 8 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"/><path d="M8 12h8M8 8.5h5"/>',
     'care-team': '<path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/><path d="M12 8v6M9 11h6"/>',
@@ -2078,6 +2082,11 @@ function renderSidebar() {
         ${navButton("messages","✉","Messages")}
         ${navButton("care-team","♡","The Care Team")}
         ${navButton("search","⌕","Search")}
+        <div class="nav-section-label">LEARNING</div>
+        ${navButton("catalog","▤","Course Catalog")}
+        ${navButton("my-learning","▱","My Learning")}
+        ${navButton("assessments","☑","Assessments & Practice")}
+        ${navButton("credentials","✧","Credentials & CE")}
         <div class="nav-section-label">ACADEMICS</div>
         ${navButton("progress","▦","Academic Overview")}
         ${navButton("gradebook","▤","Gradebook")}
@@ -2456,7 +2465,11 @@ function renderTopbar() {
 
 function getPageTitle() {
   const titles = {
-    home: "Home",
+    home: "Learning Home",
+    catalog: "Course Catalog",
+    "my-learning": "My Learning",
+    assessments: "Assessments & Practice",
+    credentials: "Credentials & Continuing Education",
     calendar: "Calendar",
     assignments: "Assignments",
     notifications: "Notifications",
@@ -2673,6 +2686,18 @@ function renderPageContent() {
     case "home":
       return renderHome();
 
+    case "catalog":
+      return renderCourseCatalog();
+
+    case "my-learning":
+      return renderMyLearning();
+
+    case "assessments":
+      return renderAssessmentsHub();
+
+    case "credentials":
+      return renderCredentialsHub();
+
     case "calendar":
       return renderCalendar();
 
@@ -2739,6 +2764,8 @@ async function hydratePage(page) {
     await hydrateHome();
   }
 
+  if (page === "catalog") attachCatalogEvents();
+
   if (page === "calendar") {
     await hydrateCalendar();
   }
@@ -2803,6 +2830,23 @@ async function hydratePage(page) {
   }
 }
 
+
+const STUDENTHUB_PATHWAYS=[
+{id:"nursing",category:"nursing",title:"Nursing & Patient Care",subtitle:"Build foundational and advanced nursing knowledge.",roles:"CNA · LPN/LVN · RN · APRN",icon:"✚",available:true,detail:"Your existing CNA class, chapter tracker, gradebook, and study tools remain available here. Additional nursing pathways can be added as course content is published."},
+{id:"ems",category:"ems",title:"Emergency Medical Services",subtitle:"Explore prehospital care, assessment, and emergency response.",roles:"EMT · AEMT · Paramedic",icon:"✚",detail:"A pathway preview for EMS education. Course modules will appear here when published."},
+{id:"allied",category:"allied",title:"Allied Health",subtitle:"Support patient care across clinical settings.",roles:"Medical Assistant · PCT · Medication Aide",icon:"＋",detail:"A pathway preview for allied health education. Course modules will appear here when published."},
+{id:"diagnostics",category:"diagnostics",title:"Diagnostics & Imaging",subtitle:"Learn the foundations of testing and diagnostic services.",roles:"Phlebotomy · Laboratory · Radiology",icon:"⌕",detail:"A pathway preview for diagnostics and imaging education. Course modules will appear here when published."},
+{id:"rehab",category:"rehab",title:"Rehabilitation & Therapy",subtitle:"Explore recovery, mobility, and therapeutic care.",roles:"PT · PTA · OT · OTA · Respiratory Therapy",icon:"↗",detail:"A pathway preview for rehabilitation and therapy education. Course modules will appear here when published."},
+{id:"pharmacy",category:"allied",title:"Medication & Pharmacy",subtitle:"Strengthen medication-safety and pharmacy knowledge.",roles:"Medication Aide · Pharmacy Technician · Nursing",icon:"＋",detail:"A pathway preview for medication and pharmacy education. Course modules will appear here when published."},
+{id:"professional",category:"professional",title:"Professional Development",subtitle:"Build communication, leadership, and workplace skills.",roles:"Every healthcare professional",icon:"◇",detail:"A pathway preview for professional development. Courses will appear here when published."},
+{id:"exploring",category:"professional",title:"Explore Healthcare",subtitle:"Discover healthcare roles and plan your learning journey.",roles:"Future healthcare students",icon:"◎",detail:"A starting point for people exploring healthcare careers. Introductory learning content can be added here."}
+];
+function renderCourseCatalog(){return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">LEARN WITHOUT LIMITS</span><h1>Course Catalog</h1><p>Explore learning pathways across the healthcare community.</p></div><div class="catalog-intro-mark">${iconSvg("catalog",30)}</div></div><div class="catalog-toolbar"><label class="catalog-search-wrap">${iconSvg("search",18)}<input id="catalog-search" type="search" placeholder="Search professions or pathways..." aria-label="Search pathways"></label></div><div class="catalog-filters" role="group" aria-label="Filter pathways"><button class="catalog-filter active" type="button" data-filter="all">All pathways</button><button class="catalog-filter" type="button" data-filter="nursing">Nursing</button><button class="catalog-filter" type="button" data-filter="ems">Emergency services</button><button class="catalog-filter" type="button" data-filter="allied">Allied health</button><button class="catalog-filter" type="button" data-filter="diagnostics">Diagnostics</button><button class="catalog-filter" type="button" data-filter="rehab">Rehabilitation</button><button class="catalog-filter" type="button" data-filter="professional">Professional development</button></div><div class="catalog-results-heading"><div><span class="eyebrow">DISCOVER YOUR DIRECTION</span><h2>Healthcare learning pathways</h2></div><span id="catalog-result-count">8 pathways</span></div><div class="pathway-grid" id="pathway-grid">${STUDENTHUB_PATHWAYS.map(renderPathwayCard).join("")}</div><p class="catalog-footnote">Pathway previews show areas StudentHub is designed to support. Course availability depends on published learning content; no enrollment or credential is implied.</p></section>`;}
+function renderPathwayCard(p){return `<article class="pathway-card" data-category="${p.category}" data-search="${escapeHtml((p.title+" "+p.subtitle+" "+p.roles).toLowerCase())}"><div class="pathway-card-top"><span class="pathway-icon">${p.icon}</span><span class="pathway-status ${p.available?"available":""}">${p.available?"Learning available":"Pathway preview"}</span></div><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.subtitle)}</p><div class="pathway-roles">${escapeHtml(p.roles)}</div><div class="pathway-card-bottom">${p.available?'<button class="pathway-action" type="button" data-open-cna>Open learning <span>→</span></button>':'<button class="pathway-action secondary" type="button" data-pathway-preview="'+p.id+'">Explore pathway <span>→</span></button>'}</div><div class="pathway-detail" id="pathway-detail-${p.id}" hidden>${escapeHtml(p.detail)}</div></article>`;}
+function attachCatalogEvents(){const grid=$("#pathway-grid");if(!grid)return;const search=$("#catalog-search");let filter="all";const update=()=>{const q=(search?.value||"").trim().toLowerCase();let n=0;grid.querySelectorAll(".pathway-card").forEach(card=>{const show=(filter==="all"||card.dataset.category===filter)&&(!q||card.dataset.search.includes(q));card.hidden=!show;if(show)n++;});const count=$("#catalog-result-count");if(count)count.textContent=n+" pathway"+(n===1?"":"s");};search?.addEventListener("input",update);document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{filter=btn.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===btn));update();}));grid.querySelectorAll("[data-open-cna]").forEach(btn=>btn.addEventListener("click",()=>navigate("chapter-tracker")));grid.querySelectorAll("[data-pathway-preview]").forEach(btn=>btn.addEventListener("click",()=>{const detail=grid.querySelector("#pathway-detail-"+btn.dataset.pathway);if(detail){detail.hidden=!detail.hidden;btn.innerHTML=detail.hidden?'Explore pathway <span>→</span>':'Close preview <span>↑</span>';}}));}
+function renderMyLearning(){const classes=state.classes||[];return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">YOUR PERSONAL WORKSPACE</span><h1>My Learning</h1><p>Pick up where you left off and keep your learning organized.</p></div><div class="catalog-intro-mark">${iconSvg("my-learning",30)}</div></div><div class="my-learning-summary"><div><strong>${classes.length}</strong><span>Available class${classes.length===1?"":"es"}</span></div><div><strong>One place</strong><span>For your learning progress</span></div><button class="primary-button" type="button" data-page="catalog">Explore pathways ${iconSvg("catalog",16)}</button></div>${classes.length?`<div class="catalog-results-heading"><div><span class="eyebrow">YOUR CURRENT PROGRAMS</span><h2>Class learning</h2></div></div><div class="my-learning-list">${classes.map(c=>`<article class="my-learning-card"><span class="pathway-icon">${iconSvg("book",22)}</span><div><h3>${escapeHtml(c.name||c.title||"Healthcare class")}</h3><p>Class workspace · Existing StudentHub learning</p></div><button type="button" class="pathway-action" data-page="chapter-tracker">Open study tools →</button></article>`).join("")}</div>`:`<div class="learning-empty-state"><span>${iconSvg("book",30)}</span><h2>Your learning starts here</h2><p>When you have a class or course available, it will appear in this space. Browse the catalog to explore healthcare learning pathways.</p><button class="primary-button" type="button" data-page="catalog">Browse Course Catalog →</button></div>`}</section>`;}
+function renderAssessmentsHub(){return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">PRACTICE · PREPARE · GROW</span><h1>Assessments & Practice</h1><p>Build confidence with the study and assessment tools already available in StudentHub.</p></div><div class="catalog-intro-mark">${iconSvg("assessments",30)}</div></div><div class="learning-tool-grid"><button class="learning-tool-card" type="button" data-page="quiz-maker"><span>${iconSvg("quiz-maker",24)}</span><strong>Quiz Maker</strong><small>Create and practice with question sets.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="flashcards"><span>${iconSvg("flashcards",24)}</span><strong>Flashcards</strong><small>Review concepts with study decks.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="chapter-tracker"><span>${iconSvg("chapter-tracker",24)}</span><strong>Chapter Tracker</strong><small>Track progress through your current class material.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="gradebook"><span>${iconSvg("gradebook",24)}</span><strong>Gradebook</strong><small>Review scores recorded in your existing class.</small><em>Open tool →</em></button></div><p class="catalog-footnote">Assessment tools and recorded scores depend on the classes and content available to your account.</p></section>`;}
+function renderCredentialsHub(){return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">PROFESSIONAL GROWTH</span><h1>Credentials & Continuing Education</h1><p>A home for learning completions, professional development, and future renewal support.</p></div><div class="catalog-intro-mark">${iconSvg("credentials",30)}</div></div><div class="credentials-info-panel"><span>${iconSvg("credentials",30)}</span><div><h2>Build your professional learning record</h2><p>StudentHub is being expanded to support course completion records and continuing education workflows across healthcare professions.</p><p>Accreditation, CE approval, and credential issuance will only be displayed when formally verified and supported.</p></div></div><div class="learning-tool-grid"><button class="learning-tool-card" type="button" data-page="my-learning"><span>${iconSvg("book",24)}</span><strong>Course completions</strong><small>Find your available learning in My Learning.</small><em>View My Learning →</em></button><button class="learning-tool-card" type="button" data-page="profile"><span>${iconSvg("profile",24)}</span><strong>Professional profile</strong><small>Review your profile and learning identity.</small><em>View profile →</em></button></div></section>`;}
 /* =========================================================
    HOME
    ========================================================= */
