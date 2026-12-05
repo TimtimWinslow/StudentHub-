@@ -110,3 +110,30 @@ test("release security migration scopes private messaging by membership", () => 
   assert.ok(sql.includes("Conversation creators can add members"));
   assert.ok(!/create policy "Care Team messages are readable by authenticated users"[\\s\\S]*?using \\(true\\)/i.test(sql));
 });
+
+
+test("platform foundation documents the multi-profession architecture and security gates", () => {
+  const foundation = read("docs/PLATFORM_FOUNDATION.md");
+  assert.match(foundation, /Account and identity model/);
+  assert.match(foundation, /Authorization model/);
+  assert.match(foundation, /Mandatory security rules/);
+  assert.match(foundation, /Delivery sequence and acceptance gates/);
+  assert.match(read("README.md"), /docs\\/PLATFORM_FOUNDATION\\.md/);
+});
+
+test("self-selected account roles remain separate from privileged admin access", () => {
+  const app = read("app.js");
+  for (const role of [
+    "student",
+    "professional",
+    "educator",
+    "clinical_instructor",
+    "school_admin",
+    "organization"
+  ]) {
+    assert.ok(app.includes(role), `missing account role: ${role}`);
+  }
+  assert.match(app, /if \\(state\\.isAdmin\\) return "Administrator"/);
+  assert.match(app, /account_type/);
+  assert.doesNotMatch(app, /state\\.isAdmin\\s*=\\s*accountType/);
+});
