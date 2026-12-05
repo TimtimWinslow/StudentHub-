@@ -112,3 +112,17 @@ This is a front-end foundation. A normalized multi-profession course database, e
 ## December 2026 brand and app identity update
 
 The shared navigation now renders the custom SVG icon assigned to each route rather than decorative text glyphs. The icon set has been expanded for settings, help, sign-out, teams, educators, organizations, credentials, filters, and clinical themes. The HTML document now uses a full platform title and audience-inclusive metadata. The iOS home-screen icon points to the 180px PNG asset; the web app manifest declares dedicated 192px, 512px, and maskable 512px PNG app icons alongside the scalable SVG mark. The service-worker shell cache was advanced to v18.
+
+
+## Account role expansion — December 2026
+
+StudentHub account roles are distinct from healthcare professions. The signup role list includes:
+
+- Student / Trainee
+- Working Healthcare Professional
+- Educator
+- Clinical Instructor
+- School Administrator
+- Healthcare Organization
+
+The selected account role and separately selected profession are stored in Supabase Auth user metadata as `account_type` and `profession`. The application displays the selected role in the account identity. Administrator access remains a separate authorization state and must never be granted merely by choosing School Administrator or any other signup role. Role-specific dashboards and permission enforcement are follow-on implementation work; UI labels alone do not grant access to protected data or administrative actions.
