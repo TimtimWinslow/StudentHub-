@@ -1,11 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#071A2B"/>
-  <path fill="#12D7E8" d="M32 6 57 17 32 28 7 17Z"/>
-  <path fill="#00A6E8" d="M18 22v9c8 6 20 6 28 0v-9l-14 6Z"/>
-  <path fill="#1976D2" d="M50 18v18h3V17Z"/>
-  <path fill="#fff" d="M14 32c-1 10 6 18 15 22 10 4 21 1 28-6 4-4 6-9 5-15-5 6-13 10-23 10-10 0-19-4-25-11Z"/>
-  <circle cx="25" cy="42" r="3.5" fill="#fff"/>
-  <circle cx="32" cy="40.5" r="4" fill="#fff"/>
-  <circle cx="39" cy="42" r="3.5" fill="#fff"/>
+<rect width="64" height="64" rx="14" fill="#071a2b"/>
+<path d="M32 17c-7-4-14-5-21-3v30c7-2 14-1 21 4 7-5 14-6 21-4V14c-7-2-14-1-21 3Z" fill="#e8fbf8" stroke="#70c9c4" stroke-width="2" stroke-linejoin="round"/>
+<path d="M32 18v30M17 22c4-1 8 0 11 2M17 29c4-1 8 0 11 2M36 24c4-2 8-3 11-2M36 31c4-2 8-3 11-2" fill="none" stroke="#548b98" stroke-width="2" stroke-linecap="round"/>
+<circle cx="47" cy="15" r="10" fill="#38c2b7" stroke="#071a2b" stroke-width="2.5"/>
+<path d="M47 10v10M42 15h10" stroke="#073044" stroke-width="2.5" stroke-linecap="round"/>
 </svg>
