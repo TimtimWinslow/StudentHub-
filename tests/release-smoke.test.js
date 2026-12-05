@@ -118,7 +118,7 @@ test("platform foundation documents the multi-profession architecture and securi
   assert.match(foundation, /Authorization model/);
   assert.match(foundation, /Mandatory security rules/);
   assert.match(foundation, /Delivery sequence and acceptance gates/);
-  assert.match(read("README.md"), /docs\\/PLATFORM_FOUNDATION\\.md/);
+  assert.ok(read("README.md").includes("docs/PLATFORM_FOUNDATION.md"));
 });
 
 test("self-selected account roles remain separate from privileged admin access", () => {
@@ -133,7 +133,7 @@ test("self-selected account roles remain separate from privileged admin access",
   ]) {
     assert.ok(app.includes(role), `missing account role: ${role}`);
   }
-  assert.match(app, /if \\(state\\.isAdmin\\) return "Administrator"/);
-  assert.match(app, /account_type/);
-  assert.doesNotMatch(app, /state\\.isAdmin\\s*=\\s*accountType/);
+  assert.ok(app.includes('if (state.isAdmin) return "Administrator"'));
+  assert.ok(app.includes("account_type"));
+  assert.ok(!app.includes("state.isAdmin = accountType"));
 });
