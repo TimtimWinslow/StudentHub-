@@ -2302,7 +2302,7 @@ function renderTopbar() {
           id="mobile-menu-button"
           aria-label="Open menu"
         >
-          ☰
+          ${iconSvg("book",22)}
         </button>
 
         <div class="topbar-title">
@@ -2323,7 +2323,7 @@ function renderTopbar() {
           title="Messages"
           aria-label="Messages"
         >
-          💬
+          ${iconSvg("messages")}
         </button>
 
         <button
@@ -2332,7 +2332,7 @@ function renderTopbar() {
           title="Notifications"
           aria-label="Notifications"
         >
-          🔔
+          ${iconSvg("notifications")}
 
           <span
             class="notification-badge ${
