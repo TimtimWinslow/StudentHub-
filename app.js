@@ -216,7 +216,9 @@ function getUserRole() {
     student: "Student",
     professional: "Healthcare Professional",
     educator: "Educator",
-    organization: "Organization"
+    clinical_instructor: "Clinical Instructor",
+    school_admin: "School Administrator",
+    organization: "Healthcare Organization"
   };
   return labels[accountType] || "Learner";
 }
@@ -835,7 +837,9 @@ function renderSignUp() {
           <select id="signup-account-type" class="text-input" required>
             <option value="student">Student / Trainee</option>
             <option value="professional">Working Healthcare Professional</option>
-            <option value="educator">Educator / Instructor</option>
+            <option value="educator">Educator</option>
+            <option value="clinical_instructor">Clinical Instructor</option>
+            <option value="school_admin">School Administrator</option>
             <option value="organization">Healthcare Organization</option>
           </select>
 
