@@ -107,3 +107,8 @@ Existing CNA class, chapter, and gradebook features should remain available as o
 The application now has a first education-first navigation and discovery layer: Course Catalog, My Learning, Assessments & Practice, and Credentials & Continuing Education. The catalog presents profession-aware pathway previews and links the existing CNA learning tools as the currently available pathway. Other professions are clearly labeled as previews until their course content is published. My Learning reflects the signed-in user's existing class records. The assessments hub links to existing quiz, flashcard, chapter, and gradebook tools. The credentials area is informational only; it does not claim accreditation, CE approval, or credential issuance.
 
 This is a front-end foundation. A normalized multi-profession course database, enrollment/progress records for new pathways, educator/organization workspaces, and corresponding server-side permissions remain future implementation work.
+
+
+## December 2026 brand and app identity update
+
+The shared navigation now renders the custom SVG icon assigned to each route rather than decorative text glyphs. The icon set has been expanded for settings, help, sign-out, teams, educators, organizations, credentials, filters, and clinical themes. The HTML document now uses a full platform title and audience-inclusive metadata. The iOS home-screen icon points to the 180px PNG asset; the web app manifest declares dedicated 192px, 512px, and maskable 512px PNG app icons alongside the scalable SVG mark. The service-worker shell cache was advanced to v18.
