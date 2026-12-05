@@ -1,7 +1,7 @@
 {
   "name": "StudentHub",
   "short_name": "StudentHub",
-  "description": "Your CNA class. Your progress. Your community.",
+  "description": "Healthcare education and professional development for every stage of your career.",
   "start_url": "./?source=pwa",
   "scope": "./",
   "id": "./",
