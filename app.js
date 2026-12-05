@@ -131,7 +131,7 @@ function iconSvg(name, size = 20) {
     install: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M10 18h4M12 6v7M9 10l3 3 3-3"/>',
     admin: '<path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/>',
     book: '<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 0 3 22z"/><path d="M3 5.5V22M8 7h8M8 11h7"/>',
-    profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+    profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',\n    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',\n    assignments: '<path d="M8 4h12v17H4V4h2M8 2h8v4H8z"/><path d="m8 13 2 2 5-5"/>\n  }
   };
   const body = paths[name] || '<circle cx="12" cy="12" r="8"/>';
   return '<svg class="ui-icon" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + body + '</svg>';
@@ -2083,7 +2083,7 @@ function renderSidebar() {
         ${navButton("reports","▧","Reports & Calculations")}
         <div class="nav-section-label">LEARNING</div>
         <button class="nav-item study-tools-toggle ${studyExpanded ? "active" : ""}" id="study-tools-toggle" type="button" aria-expanded="${studyExpanded}">
-          <span class="nav-icon">✦</span><span>Study Tools</span><span class="nav-chevron">${studyExpanded ? "⌄" : "›"}</span>
+          <span class="nav-icon">${iconSvg("book")}</span><span>Study Tools</span><span class="nav-chevron">${studyExpanded ? "⌄" : "›"}</span>
         </button>
         <div class="sidebar-subnav" id="study-tools-nav" ${studyExpanded ? "" : "hidden"}>
           ${navButton("chapter-tracker","▣","Chapter Tracker")}
@@ -2379,7 +2379,7 @@ function renderTopbar() {
 
         <div class="account-menu-role">
           <span class="account-menu-role-label">Signed in as</span>
-          <span class="role-badge ${state.isAdmin ? "admin" : "student"}">${state.isAdmin ? "🛡️ Administrator" : "🎓 Student"}</span>
+          <span class="role-badge ${state.isAdmin ? "admin" : "student"}">${escapeHtml(getUserRole())}</span>
         </div>
 
         <button data-account-action="profile">
