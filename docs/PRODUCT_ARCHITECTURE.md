@@ -100,3 +100,10 @@ Existing CNA class, chapter, and gradebook features should remain available as o
 - **Layout:** responsive, clear hierarchy, generous spacing, consistent cards and form controls.
 - **Tone:** credible, calm, supportive, and inclusive of every healthcare discipline.
 - **Navigation language:** learning-first terms such as Learning Home, Course Catalog, My Learning, Assessments, and Educator Workspace.
+
+
+## December 2026 implementation update
+
+The application now has a first education-first navigation and discovery layer: Course Catalog, My Learning, Assessments & Practice, and Credentials & Continuing Education. The catalog presents profession-aware pathway previews and links the existing CNA learning tools as the currently available pathway. Other professions are clearly labeled as previews until their course content is published. My Learning reflects the signed-in user's existing class records. The assessments hub links to existing quiz, flashcard, chapter, and gradebook tools. The credentials area is informational only; it does not claim accreditation, CE approval, or credential issuance.
+
+This is a front-end foundation. A normalized multi-profession course database, enrollment/progress records for new pathways, educator/organization workspaces, and corresponding server-side permissions remain future implementation work.
