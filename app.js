@@ -928,7 +928,7 @@ function renderSignupConfirmation(email = "") {
           <div class="auth-logo-mark"><img src="assets/studenthub-mark.svg" alt="StudentHub logo" /></div>
           <div>
             <h1>StudentHub</h1>
-            <p>Your CNA class. Your progress. Your community.</p>
+            <p>Healthcare education for every stage of your career.</p>
           </div>
         </div>
 
@@ -1008,7 +1008,7 @@ function renderResetPassword() {
           <div class="auth-logo-mark"><img src="assets/studenthub-mark.svg" alt="StudentHub logo" /></div>
           <div>
             <h1>StudentHub</h1>
-            <p>Your CNA class. Your progress. Your community.</p>
+            <p>Healthcare education for every stage of your career.</p>
           </div>
         </div>
 
@@ -2801,7 +2801,7 @@ function renderHome() {
           </h1>
 
           <p>
-            Your class. Your progress. Your community.
+            Learn. Practice. Grow your healthcare career.
           </p>
 
         </div>
