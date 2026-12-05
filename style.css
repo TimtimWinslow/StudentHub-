@@ -6785,3 +6785,47 @@ html[data-theme="light"] .secondary-button {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* =========================================================
+   STUDENTHUB VISUAL IDENTITY — ICONS & LEARNING HOME
+   ========================================================= */
+.ui-icon{display:block;flex:0 0 auto;stroke:currentColor}
+.nav-icon{display:grid;place-items:center}
+.nav-icon .ui-icon{width:19px;height:19px}
+.topbar-icon-button .ui-icon{width:20px;height:20px}
+.topbar-search-button .ui-icon{width:18px;height:18px}
+.mobile-menu-button .ui-icon{width:22px;height:22px}
+.panel-icon .ui-icon,.home-shortcut-icon .ui-icon{width:21px;height:21px}
+.learning-welcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:220px;padding:34px 38px;margin-bottom:30px;overflow:hidden;border:1px solid rgba(72,190,190,.18);border-radius:24px;background:linear-gradient(118deg,#0b263d 0%,#103c52 57%,#0b5960 100%);box-shadow:0 18px 45px rgba(0,0,0,.12)}
+.learning-welcome:after{content:"";position:absolute;width:360px;height:360px;right:7%;top:-210px;border:1px solid rgba(255,255,255,.09);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.02)}
+.learning-welcome-copy{position:relative;z-index:1;max-width:650px}
+.learning-welcome .eyebrow{color:#76d8d2;letter-spacing:.16em;font-size:11px;font-weight:800}
+.learning-welcome h1{margin:13px 0 8px;color:#fff;font-size:clamp(27px,4vw,38px);font-weight:750;letter-spacing:-.035em;line-height:1.12}
+.learning-welcome p{color:#d0e3e9;font-size:15px;line-height:1.6}
+.learning-welcome-meta{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:22px;color:#d0e3e9;font-size:12px}
+.learning-role-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(151,228,220,.24);border-radius:999px;background:rgba(255,255,255,.08);color:#eafffd;font-weight:650}
+.learning-role-pill .ui-icon{color:#83e0d7}
+.learning-meta-dot{width:4px;height:4px;border-radius:50%;background:#8ad8d0}
+.learning-welcome-mark{position:relative;z-index:1;display:grid;place-items:center;width:146px;height:146px;flex:0 0 146px;border:1px solid rgba(255,255,255,.18);border-radius:34px;background:rgba(255,255,255,.07);box-shadow:0 18px 45px rgba(0,0,0,.16);transform:rotate(3deg)}
+.learning-welcome-mark img{width:105px;height:105px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
+.learning-section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 16px}
+.learning-section-heading .eyebrow{margin-bottom:6px;color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.14em}
+.learning-section-heading h2{font-size:21px;letter-spacing:-.025em}
+.learning-section-note{color:var(--text-muted);font-size:12px}
+.home-quick-actions{margin-top:0}
+.home-shortcut{border-radius:16px;min-height:88px}
+.home-shortcut-icon{display:grid;place-items:center;border-radius:13px}
+.home-shortcut-icon .ui-icon{width:22px;height:22px}
+.panel{border-radius:18px}
+.nav-item{border-radius:11px}
+.sidebar-brand .brand-mark img{object-fit:contain}
+.auth-logo-mark img{object-fit:contain}
+@media(max-width:700px){
+ .learning-welcome{min-height:0;padding:26px 23px;border-radius:19px}
+ .learning-welcome-mark{width:78px;height:78px;flex-basis:78px;border-radius:20px}
+ .learning-welcome-mark img{width:58px;height:58px}
+ .learning-welcome h1{font-size:27px}
+ .learning-section-heading{align-items:start;flex-direction:column;gap:5px}
+ .learning-section-note{font-size:11px}
+}
+@media(max-width:420px){.learning-welcome-mark{display:none}.learning-welcome{padding:24px 20px}}
