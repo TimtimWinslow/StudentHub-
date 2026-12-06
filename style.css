@@ -1,5 +1,5 @@
 /* =========================================================
-   STUDENTHUB — MEDICAL THEME
+   MEDPATH — MEDICAL THEME
    ========================================================= */
 
 :root {
@@ -5090,7 +5090,7 @@ select:focus-visible {
 
 
 /* =========================================================
-   INSTALL STUDENTHUB PAGE
+   INSTALL MEDPATH PAGE
    ========================================================= */
 .install-panel{max-width:900px;margin:0 auto}
 .install-hero{display:flex;align-items:center;gap:18px;padding:6px 0 22px}
@@ -5327,7 +5327,7 @@ select:focus-visible {
 
 
 /* =========================================================
-   STUDENTHUB APP / INSTALL PAGE
+   MEDPATH APP / INSTALL PAGE
    ========================================================= */
 .install-page .install-desktop-grid{margin-top:14px}
 .install-update-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -5404,7 +5404,7 @@ select:focus-visible {
 
 
 /* =========================================================
-   STUDENTHUB DESIGN POLISH — PRESERVE THE EXISTING PALETTE
+   MEDPATH DESIGN POLISH — PRESERVE THE EXISTING PALETTE
    Shared layout refinements only; application behavior unchanged.
    ========================================================= */
 :root {
@@ -5715,7 +5715,7 @@ tr:last-child td {
 
 
 /* =========================================================
-   STUDENTHUB REDESIGN V2 — VISIBLE PAGE-WIDE POLISH
+   MEDPATH REDESIGN V2 — VISIBLE PAGE-WIDE POLISH
    Uses the existing navy / blue / teal palette.
    ========================================================= */
 :root {
@@ -6548,7 +6548,7 @@ html[data-theme="light"] .card:hover {
 
 
 /* =========================================================
-   STUDENTHUB HEALTHCARE ACADEMY — PREMIUM DESIGN SYSTEM
+   MEDPATH HEALTHCARE ACADEMY — PREMIUM DESIGN SYSTEM
    Navy + clinical teal, with complete light/dark surfaces.
    ========================================================= */
 :root {
@@ -6787,7 +6787,7 @@ html[data-theme="light"] .secondary-button {
 }
 
 /* =========================================================
-   STUDENTHUB VISUAL IDENTITY — ICONS & LEARNING HOME
+   MEDPATH VISUAL IDENTITY — ICONS & LEARNING HOME
    ========================================================= */
 .ui-icon{display:block;flex:0 0 auto;stroke:currentColor}
 .nav-icon{display:grid;place-items:center}
@@ -6830,7 +6830,7 @@ html[data-theme="light"] .secondary-button {
 }
 @media(max-width:420px){.learning-welcome-mark{display:none}.learning-welcome{padding:24px 20px}}
 
-/* STUDENTHUB LEARNING PLATFORM — CATALOG & WORKSPACES */
+/* MEDPATH LEARNING PLATFORM — CATALOG & WORKSPACES */
 .learning-platform-page{max-width:1440px}.platform-page-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:4px 0 26px;padding:30px 34px;border:1px solid var(--border);border-radius:22px;background:linear-gradient(115deg,rgba(14,181,166,.10),rgba(17,46,91,.08))}
 .platform-page-intro .eyebrow,.catalog-results-heading .eyebrow{display:block;margin-bottom:7px;color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.15em}.platform-page-intro h1{margin:0 0 7px;font-size:clamp(27px,4vw,36px);letter-spacing:-.035em}.platform-page-intro p{margin:0;color:var(--text-secondary);font-size:14px}.catalog-intro-mark{display:grid;place-items:center;width:70px;height:70px;flex:0 0 70px;border-radius:20px;background:rgba(14,181,166,.13);color:var(--accent)}
 .catalog-toolbar{display:flex;gap:12px;margin:0 0 16px}.catalog-search-wrap{display:flex;align-items:center;gap:10px;width:min(100%,520px);padding:0 15px;border:1px solid var(--border);border-radius:13px;background:var(--card);color:var(--text-muted)}.catalog-search-wrap input{width:100%;min-height:48px;border:0!important;outline:0;background:transparent!important;color:var(--text)!important;box-shadow:none!important}
@@ -6921,7 +6921,7 @@ html[data-theme="light"] .secondary-button {
 @media(max-width:760px){.course-hero{padding:23px 20px}.course-hero-icon{width:55px;height:55px;flex-basis:55px}.lesson-layout{grid-template-columns:1fr}.lesson-sidebar{position:static;order:-1}.lesson-reader{padding:20px}.lesson-completion-panel{align-items:flex-start;flex-direction:column}.lesson-pagination{flex-wrap:wrap}.lesson-pagination button{flex:1}.course-lesson-status{font-size:10px}}
 @media(max-width:420px){.course-hero-icon{display:none}.course-module,.course-progress-panel{padding:17px}.course-module-heading{flex-direction:column}.course-lesson-row{gap:9px;padding:11px}.course-lesson-status{white-space:normal;text-align:right}}
 
-/* STUDENTHUB PREMIUM DASHBOARD — FIRST IMPLEMENTATION */
+/* MEDPATH PREMIUM DASHBOARD — FIRST IMPLEMENTATION */
 :root{--sidebar-width:264px;--topbar-height:78px;--accent:#16d4cf;--accent-hover:#55e6df;--blue:#2586ed;--bg:#061426;--bg-secondary:#091b31;--card:#0c2039;--card-hover:#122c49;--border:rgba(83,139,184,.23);--text:#f4f8ff;--text-secondary:#a8bdd4;--text-muted:#7892ad;--radius:17px;--transition:.2s ease}
 html[data-theme="light"]{--bg:#f2f6fb;--bg-secondary:#eaf1f8;--card:#fff;--card-hover:#f5faff;--border:#dce6f0;--text:#14283d;--text-secondary:#536b82;--text-muted:#71869a;--accent:#078f91;--accent-hover:#087c80}
 body{background:var(--bg);background-image:radial-gradient(ellipse at 70% 0%,rgba(22,212,207,.055),transparent 38%);color:var(--text)}
@@ -6944,7 +6944,7 @@ html[data-theme="light"] .home-metric-card,html[data-theme="light"] .home-action
 @media(max-width:600px){.page-container{padding:16px 13px 26px}.topbar{height:64px}.topbar-title{display:none}.topbar-actions{gap:6px}.topbar-search-button{min-width:0;padding:9px 10px}.topbar-search-button span{display:none}.topbar-theme-button{padding:3px}.topbar-theme-button span{width:24px;height:24px}.account-name,.account-role-badge{display:none}.home-dashboard{gap:17px}.home-hero{min-height:0;padding:25px 21px;border-radius:19px}.home-hero-art{position:absolute;right:-42px;bottom:-45px;width:150px;height:150px;opacity:.28}.home-hero-content{max-width:100%}.home-hero p{max-width:95%;font-size:12px}.home-hero-note{font-size:10px}.home-section-heading{align-items:flex-start;flex-direction:column;gap:3px}.home-section-caption{font-size:10px}.home-metric-grid{gap:9px}.home-metric-card{min-height:94px;padding:12px;gap:9px}.home-metric-icon{width:38px;height:38px;flex-basis:38px;border-radius:11px}.home-metric-icon .ui-icon{width:19px;height:19px}.home-metric-card strong{font-size:21px}.home-metric-card>div>span{font-size:10px}.home-metric-card small{font-size:8px}.home-action-grid{gap:9px}.home-action-card{min-height:112px;padding:13px}.home-action-card strong{font-size:11px}.home-action-card small{font-size:9px}.home-content-panel{padding:14px}.home-content-panel .panel-header h2{font-size:13px}}
 @media(max-width:370px){.home-metric-grid,.home-action-grid{grid-template-columns:1fr}.home-metric-card{min-height:78px}.home-action-card{min-height:96px}}
 
-/* STUDENTHUB COURSE CATALOG — PREMIUM PATHWAY DISCOVERY */
+/* MEDPATH COURSE CATALOG — PREMIUM PATHWAY DISCOVERY */
 .learning-platform-page{display:grid;gap:22px}
 .platform-page-intro{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:150px;overflow:hidden;padding:30px 34px;border:1px solid rgba(53,180,197,.25);border-radius:21px;background:linear-gradient(112deg,#071a31 0%,#0a2b48 62%,#0a3850 100%);box-shadow:0 15px 38px rgba(0,0,0,.14)}
 .platform-page-intro:after{content:"";position:absolute;right:8%;top:-140px;width:340px;height:340px;border-radius:50%;background:rgba(21,192,197,.12);filter:blur(32px);pointer-events:none}
@@ -6960,7 +6960,7 @@ html[data-theme="light"] .platform-page-intro{box-shadow:0 12px 30px rgba(10,54,
 @media(max-width:650px){.learning-platform-page{gap:16px}.platform-page-intro{min-height:125px;padding:23px 20px;border-radius:18px}.catalog-intro-mark{width:54px;height:54px;flex-basis:54px;border-radius:16px}.catalog-intro-mark svg{width:24px;height:24px}.platform-page-intro p{font-size:11px}.catalog-availability-note{padding:12px 13px}.catalog-filters{gap:6px}.catalog-filter{min-height:32px;padding:7px 10px;font-size:9px}.catalog-results-heading{align-items:flex-start;flex-direction:column;gap:8px}.catalog-results-heading h2{font-size:18px}.pathway-grid{grid-template-columns:1fr;gap:10px}.pathway-card{min-height:0;padding:16px}.pathway-card-top{margin-bottom:12px}.pathway-card h3{font-size:15px}.pathway-card-bottom .pathway-action{flex:1}}
 @media(prefers-reduced-motion:reduce){.pathway-card,.catalog-filter,.pathway-action{transition:none}.pathway-card:hover{transform:none}}
 
-/* STUDENTHUB MY LEARNING — PERSONAL LEARNING DASHBOARD */
+/* MEDPATH MY LEARNING — PERSONAL LEARNING DASHBOARD */
 .my-learning-dashboard{gap:21px}.my-learning-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.my-learning-stat{display:flex;align-items:center;gap:12px;min-width:0;padding:16px;border:1px solid var(--border);border-radius:15px;background:var(--card)}.my-learning-stat-icon{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:rgba(22,212,207,.11);color:var(--accent)}.my-learning-stat>div{display:grid;gap:3px}.my-learning-stat strong{color:var(--text);font-size:24px;letter-spacing:-.04em}.my-learning-stat>div span{color:var(--text-muted);font-size:10px}
 .my-learning-continue{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;padding:26px 30px;border:1px solid rgba(22,212,207,.25);border-radius:19px;background:linear-gradient(112deg,#0a2039,#0a304c 68%,#0b3a4d);box-shadow:0 13px 34px rgba(0,0,0,.12)}.my-learning-continue-copy{position:relative;z-index:1;max-width:690px}.my-learning-continue .eyebrow{display:block;margin-bottom:8px;color:#54ded8;font-size:9px;font-weight:850;letter-spacing:.16em}.my-learning-continue h2{margin:0 0 8px;color:#f5fbff;font-size:clamp(19px,2.4vw,26px);letter-spacing:-.035em}.my-learning-continue p{max-width:600px;margin:0;color:#b9cfe0;font-size:12px;line-height:1.65}.my-learning-continue-meta{display:flex;gap:8px;align-items:center;margin-top:13px;color:#92b5ca;font-size:10px}.my-learning-resume-button{display:inline-flex;align-items:center;gap:20px;margin-top:18px;padding:11px 15px;border:1px solid #2bd8d0;border-radius:10px;background:linear-gradient(110deg,#17c9c3,#087d9e);color:#05263a;font-size:11px;font-weight:850}.my-learning-ring{position:relative;display:grid;place-items:center;width:132px;height:132px;flex:0 0 132px;border-radius:50%;background:conic-gradient(#28d7d0 var(--progress-angle,0deg),rgba(255,255,255,.12) 0)}.my-learning-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#0a2944}.my-learning-ring>div{position:relative;display:grid;justify-items:center;gap:2px}.my-learning-ring strong{color:#f4ffff;font-size:27px;letter-spacing:-.05em}.my-learning-ring span{color:#a7c5d8;font-size:9px;text-transform:uppercase;letter-spacing:.1em}
 .my-learning-section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px}.my-learning-section-heading .eyebrow{display:block;margin-bottom:5px;color:var(--accent);font-size:9px;font-weight:850;letter-spacing:.15em}.my-learning-section-heading h2{margin:0;color:var(--text);font-size:20px;letter-spacing:-.035em}.my-learning-subtle-link,.my-learning-footer button{border:0;background:transparent;color:var(--accent);font-size:10px;font-weight:800}.my-learning-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.my-learning-module{display:flex;flex-direction:column;min-width:0;padding:17px;border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:0 8px 22px rgba(0,0,0,.045)}.my-learning-module-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.my-learning-module-number{display:grid;place-items:center;width:33px;height:33px;border-radius:10px;background:rgba(22,212,207,.12);color:var(--accent);font-size:11px;font-weight:850}.my-learning-module-count{color:var(--text-muted);font-size:9px}.my-learning-module h3{margin:0 0 6px;color:var(--text);font-size:13px;line-height:1.4}.my-learning-module p{min-height:36px;margin:0 0 13px;color:var(--text-secondary);font-size:10px;line-height:1.55}.my-learning-mini-track{height:6px;overflow:hidden;border-radius:999px;background:var(--bg-secondary)}.my-learning-mini-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#13bdbb,#38e0d4)}.my-learning-module>small{margin-top:6px;color:var(--text-muted);font-size:9px}.my-learning-module-link{align-self:flex-start;margin-top:13px;padding:0;border:0;background:transparent;color:var(--accent);font-size:10px;font-weight:800}
