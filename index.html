@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudentHub | Healthcare Learning Platform</title>
+  <title>MedPath | Healthcare Learning Platform</title>
 
   <meta name="theme-color" content="#071A2B" />
   <meta name="description" content="A premium healthcare learning platform for students, professionals, educators, and organizations." />
-  <meta name="application-name" content="StudentHub" />
-  <link rel="icon" type="image/svg+xml" href="assets/studenthub-favicon.svg" />
+  <meta name="application-name" content="MedPath" />
+  <link rel="icon" type="image/svg+xml" href="assets/medpath-favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/studenthub-icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/studenthub-icon-192.png" />
   <link rel="manifest" href="manifest.json" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="StudentHub" />
+  <meta name="apple-mobile-web-app-title" content="MedPath" />
 
   <link rel="stylesheet" href="style.css?v=design-v4" />
 
@@ -66,15 +66,15 @@
 
     function removeInstallUi() {
       document.querySelectorAll(
-        "#studenthub-install-banner, #studenthub-install-button"
+        "#medpath-install-banner, #medpath-install-button"
       ).forEach((element) => element.remove());
     }
 
     function showInstallInstructions(platform) {
       const message = platform === "ios"
-        ? "To install StudentHub on iPhone: tap Share in Safari, then Add to Home Screen, then Add."
+        ? "To install MedPath on iPhone: tap Share in Safari, then Add to Home Screen, then Add."
         : platform === "android"
-          ? "To install StudentHub on Android: open the browser menu, then choose Install app or Add to Home Screen."
+          ? "To install MedPath on Android: open the browser menu, then choose Install app or Add to Home Screen."
           : "Use your browser's Install or Add to Home Screen option.";
 
       alert(message);
@@ -82,12 +82,12 @@
 
     function createInstallButton() {
       if (isStandalone() || isInAppBrowser()) return;
-      if (document.getElementById("studenthub-install-button")) return;
+      if (document.getElementById("medpath-install-button")) return;
 
       const button = document.createElement("button");
-      button.id = "studenthub-install-button";
+      button.id = "medpath-install-button";
       button.type = "button";
-      button.textContent = "Install StudentHub";
+      button.textContent = "Install MedPath";
       button.addEventListener("click", function () {
         if (typeof window.studentHubInstall === "function") {
           window.studentHubInstall();
@@ -117,7 +117,7 @@
       }
 
       if (isStandalone()) {
-        alert("StudentHub is already installed on this device.");
+        alert("MedPath is already installed on this device.");
         return;
       }
 
@@ -127,7 +127,7 @@
     window.addEventListener("beforeinstallprompt", function (event) {
       event.preventDefault();
       deferredInstallPrompt = event;
-      window.dispatchEvent(new Event("studenthub-install-available"));
+      window.dispatchEvent(new Event("medpath-install-available"));
     });
 
     window.addEventListener("appinstalled", function () {
@@ -143,7 +143,7 @@
     window.addEventListener("load", function () {
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js").catch(function (error) {
-          console.error("StudentHub service worker registration failed:", error);
+          console.error("MedPath service worker registration failed:", error);
         });
       }
     });
