@@ -148,3 +148,18 @@ test("shared learning engine blueprint preserves the legacy CNA pathway", () => 
   assert.ok(blueprint.includes("learning_lesson_progress"));
   assert.ok(read("README.md").includes("docs/LEARNING_ENGINE_BLUEPRINT.md"));
 });
+
+
+test("course catalog search, filters, and availability messaging are accessible", () => {
+  const app = read("app.js");
+  const styles = read("style.css");
+  assert.match(app, /id="catalog-search-clear"/);
+  assert.match(app, /id="catalog-no-results"/);
+  assert.match(app, /aria-pressed="true"/);
+  assert.match(app, /CNA learning available/);
+  assert.match(app, /data-search=.*p\.detail/s);
+  assert.match(app, /setAttribute\("aria-pressed",String\(active\)\)/);
+  assert.match(app, /navigate\("chapter-tracker"\)/);
+  assert.match(styles, /\.catalog-no-results\[hidden\]\{display:none\}/);
+  assert.match(styles, /\.catalog-search-clear\[hidden\]\{display:none\}/);
+});
