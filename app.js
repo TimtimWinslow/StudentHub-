@@ -2249,8 +2249,8 @@ function attachInstallPageEvents() {
         if (typeof window.studentHubInstall === "function") window.studentHubInstall();
       });
     }
-    window.addEventListener("studenthub-install-available", refresh);
-    window.addEventListener("studenthub-app-installed", refresh);
+    window.addEventListener("medpath-install-available", refresh);
+    window.addEventListener("medpath-app-installed", refresh);
   }
 
   const updateButton = $("#check-app-updates");
