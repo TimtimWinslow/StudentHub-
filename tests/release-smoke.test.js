@@ -214,3 +214,18 @@ test("premium course catalog retains search, filters, availability, and responsi
   assert.match(styles, /@media\(max-width:650px\)/);
   assert.match(styles, /html\[data-theme="light"\]/);
 });
+
+
+test("My Learning dashboard shows resumable lessons, real progress, module breakdowns, and mobile layout", () => {
+ const app=read("app.js"); const styles=read("style.css");
+ assert.match(app,/function renderMyLearning\s*\(/);
+ assert.match(app,/const nextLesson = lessons\.find/);
+ assert.match(app,/data-open-lesson=/);
+ assert.match(app,/my-learning-stat-grid/);
+ assert.match(app,/my-learning-module-grid/);
+ assert.match(app,/my-learning-lesson-list/);
+ assert.match(app,/progress\.total-progress\.completed/);
+ assert.match(styles,/\.my-learning-continue/);
+ assert.match(styles,/\.my-learning-lesson-row/);
+ assert.match(styles,/@media\(max-width:650px\)/);
+});
