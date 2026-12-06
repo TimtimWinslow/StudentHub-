@@ -137,7 +137,8 @@ function iconSvg(name, size = 20) {
     book: '<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 0 3 22z"/><path d="M3 5.5V22M8 7h8M8 11h7"/>',
     profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
-    assignments: '<path d="M8 4h12v17H4V4h2M8 2h8v4H8z"/><path d="m8 13 2 2 5-5"/>'
+    assignments: '<path d="M8 4h12v17H4V4h2M8 2h8v4H8z"/><path d="m8 13 2 2 5-5"/>',
+    close: '<path d="m18 6-12 12M6 6l12 12"/>'
   };
   const body = paths[name] || '<circle cx="12" cy="12" r="8"/>';
   return '<svg class="ui-icon" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + body + '</svg>';
