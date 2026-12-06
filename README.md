@@ -1,6 +1,6 @@
-# StudentHub
+# MedPath
 
-**StudentHub** is an education-first healthcare learning platform for students, working healthcare professionals, educators, schools, and healthcare organizations.
+**MedPath** is an education-first healthcare learning platform for students, working healthcare professionals, educators, schools, and healthcare organizations.
 
 The platform is being expanded from its existing CNA learning portal into a shared education ecosystem with profession-specific pathways, reusable courses and assessments, clinical learning, professional development, and role-aware workspaces.
 
