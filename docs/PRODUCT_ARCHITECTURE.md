@@ -1,4 +1,4 @@
-# StudentHub Product Architecture
+# MedPath Product Architecture
 
 **Product direction:** Education-first healthcare learning platform  
 **Audience:** Students, working healthcare professionals, educators, and healthcare organizations  
@@ -6,7 +6,7 @@
 
 ## Product promise
 
-StudentHub helps people across the healthcare workforce learn, practice, prepare for exams and credentials, and continue developing professionally. It is an education platform first. Community and career features may support learning, but they are not the product's primary organizing principle.
+MedPath helps people across the healthcare workforce learn, practice, prepare for exams and credentials, and continue developing professionally. It is an education platform first. Community and career features may support learning, but they are not the product's primary organizing principle.
 
 ## Audience and account model
 
@@ -59,7 +59,7 @@ The long-term content model should separate reusable learning content from cohor
 - Suggested platform roles: learner, educator, organization administrator, and platform administrator.
 - Organization data must be tenant-isolated. Educators should only see learners in cohorts they are authorized to manage.
 - Learner scores and personal progress remain private by default; sharing requires explicit permission or a clearly disclosed course/organization policy.
-- Do not store patient-identifiable information or present StudentHub as a clinical record system.
+- Do not store patient-identifiable information or present MedPath as a clinical record system.
 - Educational content must be clearly distinguished from clinical guidance. Course ownership, review date, references, and version history should be supported as the platform matures.
 
 ## Current implementation boundary
@@ -116,7 +116,7 @@ The shared navigation now renders the custom SVG icon assigned to each route rat
 
 ## Account role expansion — December 2026
 
-StudentHub account roles are distinct from healthcare professions. The signup role list includes:
+MedPath account roles are distinct from healthcare professions. The signup role list includes:
 
 - Student / Trainee
 - Working Healthcare Professional
