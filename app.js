@@ -2332,6 +2332,7 @@ function renderTopbar() {
 
       <div class="topbar-actions">
 
+        <button class="topbar-theme-button" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><span class="theme-sun">☼</span><span class="theme-moon">☾</span></button>
         <button class="topbar-search-button" id="topbar-search-button" title="Search StudentHub" aria-label="Search StudentHub" type="button">${iconSvg("search")} <span>Search</span></button>
 
         <button
@@ -2606,6 +2607,7 @@ function attachShellEvents() {
     );
 
   $("#topbar-search-button")?.addEventListener("click", () => navigate("search"));
+  $("#theme-toggle")?.addEventListener("click", () => toggleTheme());
 
   document
     .querySelectorAll(
@@ -3062,105 +3064,43 @@ function renderCredentialsHub(){return `<section class="page learning-platform-p
    ========================================================= */
 
 function renderHome() {
+  const summary = getComputedAcademicSummary();
+  const average = summary.overall_average == null ? "—" : Number(summary.overall_average).toFixed(1) + "%";
+  const gpa = summary.GPA == null ? "—" : Number(summary.GPA).toFixed(2);
+  const tests = Number(summary.total_tests || 0);
+  const classes = Number(state.classes?.length || 0);
   return `
-    <section class="page">
-
-      <div class="learning-welcome">
-        <div class="learning-welcome-copy">
-          <span class="eyebrow">YOUR LEARNING SPACE</span>
-          <h1>${escapeHtml(getGreeting())}, ${escapeHtml(getDisplayName())}</h1>
-          <p>Build knowledge. Strengthen skills. Keep moving forward.</p>
-          <div class="learning-welcome-meta"><span class="learning-role-pill">${iconSvg("profile",15)} ${escapeHtml(getUserRole())}</span><span class="learning-meta-dot"></span><span>Healthcare education, all in one place</span></div>
+    <section class="page home-dashboard">
+      <section class="home-hero">
+        <div class="home-hero-content">
+          <span class="eyebrow">YOUR HEALTHCARE LEARNING SPACE</span>
+          <h1>${escapeHtml(getGreeting())}, <span>${escapeHtml(getDisplayName())}</span></h1>
+          <p>Every step forward builds confidence. Keep learning, keep growing, and keep moving toward your goals.</p>
+          <div class="home-hero-meta"><span class="home-role-pill">${iconSvg("profile",15)} ${escapeHtml(getUserRole())}</span><span class="home-hero-note">Your learning journey starts here</span></div>
+          <button type="button" class="home-hero-cta" data-page="catalog">Explore courses <span aria-hidden="true">→</span></button>
         </div>
-        <div class="learning-welcome-mark" aria-hidden="true"><img src="assets/studenthub-mark.svg" alt=""></div>
+        <div class="home-hero-art" aria-hidden="true"><div class="home-orbit home-orbit-one"></div><div class="home-orbit home-orbit-two"></div><img src="assets/studenthub-mark.svg" alt=""><span class="home-art-plus">+</span></div>
+        <div class="home-hero-glow" aria-hidden="true"></div>
+      </section>
+      <div class="home-section-heading"><div><span class="eyebrow">A QUICK LOOK</span><h2>Your overview</h2></div><span class="home-section-caption">A snapshot of your StudentHub activity</span></div>
+      <section class="home-metric-grid" aria-label="Academic overview">
+        <article class="home-metric-card metric-teal"><span class="home-metric-icon">${iconSvg("progress",22)}</span><div><span>Overall average</span><strong>${average}</strong><small>${tests ? "Based on recorded scores" : "Your scores will appear here"}</small></div></article>
+        <article class="home-metric-card metric-blue"><span class="home-metric-icon">${iconSvg("gradebook",22)}</span><div><span>Grade point average</span><strong>${gpa}</strong><small>${tests ? "Calculated from recorded scores" : "Ready when you are"}</small></div></article>
+        <article class="home-metric-card metric-gold"><span class="home-metric-icon">${iconSvg("assessments",22)}</span><div><span>Recorded assessments</span><strong>${tests}</strong><small>Scores in your academic tracker</small></div></article>
+        <article class="home-metric-card metric-violet"><span class="home-metric-icon">${iconSvg("catalog",22)}</span><div><span>My classes</span><strong>${classes}</strong><small>${classes === 1 ? "Class connected to your account" : "Classes connected to your account"}</small></div></article>
+      </section>
+      <div class="home-section-heading home-actions-heading"><div><span class="eyebrow">JUMP RIGHT IN</span><h2>Quick actions</h2></div></div>
+      <section class="home-action-grid" aria-label="Quick actions">
+        <button type="button" class="home-action-card" data-page="catalog"><span>${iconSvg("catalog",22)}</span><strong>Browse courses</strong><small>Explore healthcare pathways</small><b aria-hidden="true">↗</b></button>
+        <button type="button" class="home-action-card" data-page="assessments"><span>${iconSvg("assessments",22)}</span><strong>Assessments</strong><small>Practice what you know</small><b aria-hidden="true">↗</b></button>
+        <button type="button" class="home-action-card" data-page="flashcards"><span>${iconSvg("flashcards",22)}</span><strong>Flashcards</strong><small>Review key concepts</small><b aria-hidden="true">↗</b></button>
+        <button type="button" class="home-action-card" data-page="progress"><span>${iconSvg("analytics",22)}</span><strong>Academic overview</strong><small>Track your performance</small><b aria-hidden="true">↗</b></button>
+      </section>
+      <div class="home-content-grid">
+        <section class="panel home-content-panel status-panel"><div class="panel-header"><div><span class="home-panel-icon">${iconSvg("progress",18)}</span><h2>Academic status</h2></div><button type="button" class="home-text-link" data-page="progress">View details <span>→</span></button></div><div id="status-report-content">${renderAcademicStatus()}</div></section>
+        <section class="panel home-content-panel feed-panel"><div class="panel-header"><div><span class="home-panel-icon">${iconSvg("messages",18)}</span><h2>Community feed</h2></div><button class="small-button" id="create-post-button">+ Create post</button></div><div id="feed-content">${renderFeed()}</div></section>
+        <section class="panel home-content-panel active-panel"><div class="panel-header"><div><span class="home-panel-icon">${iconSvg("profile",18)}</span><h2>Community online</h2></div><span class="home-live-label"><i></i> Live activity</span></div><div id="active-users-content">${renderActiveUsers()}</div></section>
       </div>
-
-      <div class="learning-section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Your learning workspace</h2></div><span class="learning-section-note">Everything you need to keep progressing</span></div>
-
-      <div class="home-quick-actions" aria-label="Learning shortcuts">
-        <button type="button" class="home-shortcut shortcut-featured" data-page="progress"><span class="home-shortcut-icon">${iconSvg("progress",22)}</span><span><strong>Academic Overview</strong><small>Average, GPA & chapter progress</small></span><span class="shortcut-arrow">↗</span></button>
-        <button type="button" class="home-shortcut" data-page="gradebook"><span class="home-shortcut-icon">${iconSvg("gradebook",22)}</span><span><strong>Gradebook</strong><small>Review every score</small></span><span class="shortcut-arrow">↗</span></button>
-        <button type="button" class="home-shortcut" data-page="analytics"><span class="home-shortcut-icon">${iconSvg("analytics",22)}</span><span><strong>Analytics</strong><small>Explore score trends</small></span><span class="shortcut-arrow">↗</span></button>
-        <button type="button" class="home-shortcut" data-page="reports"><span class="home-shortcut-icon">${iconSvg("reports",22)}</span><span><strong>Reports</strong><small>Print or export results</small></span><span class="shortcut-arrow">↗</span></button>
-      </div>
-      <div class="home-grid">
-
-        <section class="panel status-panel">
-
-          <div class="panel-header">
-
-            <div>
-              <span class="panel-icon">
-                📊
-              </span>
-
-              <h2>
-                Status Report
-              </h2>
-            </div>
-
-          </div>
-
-          <div id="status-report-content">
-            ${renderAcademicStatus()}
-          </div>
-
-        </section>
-
-        <section class="panel feed-panel">
-
-          <div class="panel-header">
-
-            <div>
-              <span class="panel-icon">
-                📰
-              </span>
-
-              <h2>
-                Main Feed
-              </h2>
-            </div>
-
-            <button
-              class="small-button"
-              id="create-post-button"
-            >
-              + Post
-            </button>
-
-          </div>
-
-          <div id="feed-content">
-            ${renderFeed()}
-          </div>
-
-        </section>
-
-        <section class="panel active-panel">
-
-          <div class="panel-header">
-
-            <div>
-              <span class="panel-icon">
-                🟢
-              </span>
-
-              <h2>
-                Who's Active
-              </h2>
-
-            </div>
-
-          </div>
-
-          <div id="active-users-content">
-            ${renderActiveUsers()}
-          </div>
-
-        </section>
-
-      </div>
-
     </section>
   `;
 }
