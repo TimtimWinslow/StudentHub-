@@ -27,7 +27,7 @@ test("inline scripts in index.html parse", () => {
 
 test("PWA manifest is valid and every declared icon exists", () => {
   const manifest = JSON.parse(read("manifest.json"));
-  assert.equal(manifest.name, "StudentHub");
+  assert.equal(manifest.name, "MedPath");
   assert.equal(manifest.display, "standalone");
   assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 2);
   for (const icon of manifest.icons) {
