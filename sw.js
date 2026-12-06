@@ -1,4 +1,4 @@
-const CACHE_NAME = "studenthub-shell-v23";
+const CACHE_NAME = "medpath-shell-v24";
 
 const APP_SHELL = [
   "./",
@@ -8,9 +8,9 @@ const APP_SHELL = [
   "./admin.js",
   "./debug.js",
   "./manifest.json",
-  "./assets/studenthub-mark.svg",
-  "./assets/studenthub-logo.svg",
-  "./assets/studenthub-favicon.svg",
+  "./assets/medpath-mark.svg",
+  "./assets/medpath-logo.svg",
+  "./assets/medpath-favicon.svg",
   "./assets/studenthub-icon-180.png",
   "./assets/studenthub-icon-192.png",
   "./assets/studenthub-icon-512.png",
