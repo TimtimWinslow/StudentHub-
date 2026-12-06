@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="MedPath">
+  <defs>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#70e2d7"/><stop offset="1" stop-color="#19aeb1"/></linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9f4f1"/></linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#071a2b"/>
+  <circle cx="128" cy="128" r="99" fill="#0c2d43" stroke="#1a5362" stroke-width="3"/>
+  <path d="M128 76c-27-17-55-19-78-10v104c26-8 52-5 78 12 26-17 52-20 78-12V66c-23-9-51-7-78 10Z" fill="url(#page)" stroke="#9ddbd6" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M128 78v103" stroke="#1a6570" stroke-width="5" stroke-linecap="round"/>
+  <path d="M70 91c17-4 34-1 48 7M70 112c17-4 34-1 48 7M138 98c14-8 31-11 48-7M138 119c14-8 31-11 48-7" fill="none" stroke="#6a9caa" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="178" cy="63" r="29" fill="url(#teal)" stroke="#071a2b" stroke-width="7"/>
+  <path d="M178 49v28M164 63h28" stroke="#073044" stroke-width="8" stroke-linecap="round"/>
+  <path d="M62 190h132" stroke="#1e8790" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+</svg>
