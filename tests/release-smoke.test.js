@@ -137,3 +137,14 @@ test("self-selected account roles remain separate from privileged admin access",
   assert.ok(app.includes("account_type"));
   assert.ok(!app.includes("state.isAdmin = accountType"));
 });
+
+test("shared learning engine blueprint preserves the legacy CNA pathway", () => {
+  const blueprint = read("docs/LEARNING_ENGINE_BLUEPRINT.md");
+  assert.match(blueprint, /Compatibility rules/);
+  assert.match(blueprint, /Legacy CNA bridge strategy/);
+  assert.match(blueprint, /Security and authorization requirements/);
+  assert.match(blueprint, /Acceptance gates/);
+  assert.ok(blueprint.includes("learning_courses"));
+  assert.ok(blueprint.includes("learning_lesson_progress"));
+  assert.ok(read("README.md").includes("docs/LEARNING_ENGINE_BLUEPRINT.md"));
+});
