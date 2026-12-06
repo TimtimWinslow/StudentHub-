@@ -5728,357 +5728,94 @@ async function loadFlashcards(
   return state.flashcards;
 }
 
-function renderFlashcards() {
-  return `
-    <section class="page">
+const MEDPATH_CNA_FLASHCARDS = [
+  ["What is person-centered care?","Care that respects each person's preferences, choices, dignity, and individual needs."],
+  ["What should you do if a resident refuses care?","Respect the refusal, avoid arguing or forcing care, and report it to the nurse according to policy."],
+  ["When should you perform hand hygiene?","Before and after resident contact, before clean tasks, after body-fluid exposure risk, after touching the resident's surroundings, and whenever hands are soiled."],
+  ["What are standard precautions?","Infection-prevention practices used for every resident, based on the potential risk of exposure."],
+  ["What should you do before transferring a resident?","Check the care plan, explain the transfer, use the required assistance and equipment, and ensure the environment is safe."],
+  ["What is the first action when you notice a spill?","Protect people from slipping, warn others, and follow facility procedures to secure and clean the area."],
+  ["What is objective documentation?","Recording observable facts without opinions, assumptions, or judgment."],
+  ["What should you do when a resident has a sudden change in condition?","Stay with the resident if needed for safety and promptly report the change to the nurse."],
+  ["How do you protect privacy during personal care?","Explain what you are doing, close the door or curtain, cover the resident as much as possible, and share information only appropriately."],
+  ["What should you do if asked to perform a task outside your training?","Pause and tell the nurse or supervisor that you need guidance; do not perform a task beyond your training or authorization."],
+  ["What is the purpose of a gait belt?","To provide a safer handhold during certain transfers or ambulation when indicated by the care plan and training."],
+  ["How should you communicate with a resident who has hearing difficulty?","Face the resident, speak clearly at a normal pace, reduce background noise, and confirm understanding."]
+].map((item,index)=>({id:"cna-"+(index+1),question:item[0],answer:item[1]}));
 
-      <div class="page-header">
+let medpathFlashcardSession = null;
 
-        <div>
-
-          <p class="eyebrow">
-            STUDY TOOLS
-          </p>
-
-          <h1>
-            Flashcards
-          </h1>
-
-          <p>
-            Build decks and review what you need to remember.
-          </p>
-
-        </div>
-
-        <button
-          class="primary-button"
-          id="create-deck-button"
-        >
-          + New Deck
-        </button>
-
-      </div>
-
-      <div
-        class="study-tool-grid"
-        id="flashcard-decks"
-      >
-        ${renderFlashcardDecks()}
-      </div>
-
-    </section>
-  `;
+function getFlashcardProgress(){
+  try{return JSON.parse(localStorage.getItem("medpath-flashcard-progress:"+(state.user?.id||"guest"))||"{}");}
+  catch(error){return {};}
 }
-
-function renderFlashcardDecks() {
-  if (!state.flashcardDecks.length) {
-    return `
-      <div class="panel">
-        <div class="empty-state">
-
-          <div class="empty-icon">
-            🧠
-          </div>
-
-          <h3>
-            No flashcard decks yet
-          </h3>
-
-          <p>
-            Create your first deck.
-          </p>
-
-        </div>
-      </div>
-    `;
-  }
-
-  return state.flashcardDecks
-    .map(
-      (deck) => `
-        <div class="panel study-tool-card">
-
-          <div class="panel-header">
-
-            <div>
-              <span class="panel-icon">
-                🧠
-              </span>
-
-              <h2>
-                ${escapeHtml(
-                  deck.title
-                )}
-              </h2>
-            </div>
-
-          </div>
-
-          <p>
-            ${escapeHtml(
-              deck.description ||
-              "Flashcard deck"
-            )}
-          </p>
-
-          <button
-            class="primary-button"
-            data-open-deck="${escapeHtml(
-              deck.id
-            )}"
-          >
-            Review Deck
-          </button>
-
-        </div>
-      `
-    )
-    .join("");
+function saveFlashcardProgress(progress){
+  try{localStorage.setItem("medpath-flashcard-progress:"+(state.user?.id||"guest"),JSON.stringify(progress));}
+  catch(error){console.warn("Flashcard progress could not be saved.",error);}
 }
-
-async function hydrateFlashcards() {
+function renderFlashcards(){
+  return '<section class="page learning-platform-page flashcards-page"><div class="platform-page-intro"><div><span class="eyebrow">STUDY TOOLS · ACTIVE RECALL</span><h1>Flashcards</h1><p>Flip a card, test what you remember, and keep the concepts that need another look in rotation.</p></div><div class="catalog-intro-mark">'+iconSvg("flashcards",30)+'</div></div><div class="flashcard-featured-deck"><div><span class="eyebrow">MEDPATH STARTER DECK</span><h2>CNA Foundations</h2><p>12 essential cards covering resident rights, infection prevention, safety, communication, and daily care.</p><div class="flashcard-feature-meta"><span>12 cards</span><span>Beginner</span><span>Progress saved on this device</span></div></div><button class="primary-button" type="button" data-open-cna-deck>Start studying →</button></div><div class="flashcard-section-heading"><div><span class="eyebrow">YOUR STUDY MATERIALS</span><h2>Your decks</h2></div><button class="primary-button" id="create-deck-button">+ New Deck</button></div><div class="study-tool-grid" id="flashcard-decks">'+renderFlashcardDecks()+'</div><p class="catalog-footnote">Starter-deck review status is saved in this browser on this device. Your own decks and cards are stored in your MedPath account.</p></section>';
+}
+function renderFlashcardDecks(){
+  if(!state.flashcardDecks.length)return '<div class="panel"><div class="empty-state"><div class="empty-icon">🧠</div><h3>No personal decks yet</h3><p>Create a deck for class notes, skills, or topics you want to practice.</p></div></div>';
+  return state.flashcardDecks.map(deck=>'<article class="panel study-tool-card"><div class="panel-header"><div><span class="panel-icon">🧠</span><h2>'+escapeHtml(deck.title)+'</h2></div></div><p>'+escapeHtml(deck.description||"Personal flashcard deck")+'</p><button class="primary-button" data-open-deck="'+escapeHtml(deck.id)+'">Review Deck →</button></article>').join("");
+}
+async function hydrateFlashcards(){
   await loadFlashcardDecks();
-
-  const container =
-    $("#page-container");
-
-  if (!container) return;
-
-  container.innerHTML =
-    renderFlashcards();
-
-  $("#create-deck-button")
-    ?.addEventListener(
-      "click",
-      createFlashcardDeck
-    );
-
-  document
-    .querySelectorAll(
-      "[data-open-deck]"
-    )
-    .forEach((button) => {
-      button.addEventListener(
-        "click",
-        () =>
-          openFlashcardDeck(
-            button.dataset
-              .openDeck
-          )
-      );
-    });
+  const container=$("#page-container");if(!container)return;
+  container.innerHTML=renderFlashcards();
+  $("#create-deck-button")?.addEventListener("click",createFlashcardDeck);
+  document.querySelector("[data-open-cna-deck]")?.addEventListener("click",()=>startFlashcardReview("cna",MEDPATH_CNA_FLASHCARDS,"CNA Foundations"));
+  document.querySelectorAll("[data-open-deck]").forEach(button=>button.addEventListener("click",()=>openFlashcardDeck(button.dataset.openDeck)));
 }
-
-async function createFlashcardDeck() {
-  const title =
-    prompt(
-      "Deck title:"
-    );
-
-  if (!title?.trim()) return;
-
-  const description =
-    prompt(
-      "Deck description (optional):"
-    );
-
-  const {
-    error
-  } = await supabaseClient
-    .from("flashcard_decks")
-    .insert({
-      user_id: state.user.id,
-      title: title.trim(),
-      description:
-        description?.trim() ||
-        null
-    });
-
-  if (error) {
-    showMessage(
-      error.message ||
-      "Unable to create deck.",
-      "error"
-    );
-
-    return;
+async function createFlashcardDeck(){
+  const title=prompt("Deck title:");if(!title?.trim())return;
+  const description=prompt("Deck description (optional):");
+  const {error}=await supabaseClient.from("flashcard_decks").insert({user_id:state.user.id,title:title.trim(),description:description?.trim()||null});
+  if(error){showMessage(error.message||"Unable to create deck.","error");return;}
+  showMessage("Flashcard deck created.");await hydrateFlashcards();
+}
+async function openFlashcardDeck(deckId){
+  const deck=state.flashcardDecks.find(item=>item.id===deckId);if(!deck)return;
+  state.currentDeck=deck;await loadFlashcards(deckId);
+  if(!state.flashcards.length){const container=$("#page-container");if(container)container.innerHTML='<section class="page"><div class="page-header"><div><p class="eyebrow">FLASHCARDS</p><h1>'+escapeHtml(deck.title)+'</h1><p>This deck is ready for your first cards.</p></div><button class="secondary-button" id="back-decks">← Decks</button></div><div class="panel empty-state"><div class="empty-icon">🧠</div><h3>No cards yet</h3><p>Add a question and answer to start building this deck.</p><button class="primary-button" id="add-card-button">+ Add first card</button></div></section>';$("#back-decks")?.addEventListener("click",()=>navigate("flashcards"));$("#add-card-button")?.addEventListener("click",()=>addFlashcard(deckId));return;}
+  startFlashcardReview("custom:"+deckId,state.flashcards.map(card=>({id:card.id,question:card.question,answer:card.answer})),deck.title);
+}
+function startFlashcardReview(deckKey,cards,title){
+  medpathFlashcardSession={deckKey,cards,title,index:0,flipped:false,results:{...getFlashcardProgress()[deckKey]||{}}};
+  renderFlashcardStudy();
+}
+function renderFlashcardStudy(){
+  const s=medpathFlashcardSession;if(!s)return;
+  const card=s.cards[s.index];const known=Object.values(s.results).filter(v=>v==="known").length;const needs=Object.values(s.results).filter(v=>v==="review").length;
+  const done=s.cards.filter(item=>s.results[item.id]).length;
+  const container=$("#page-container");if(!container)return;
+  if(s.index>=s.cards.length){
+    const remaining=s.cards.length-done;
+    container.innerHTML='<section class="page learning-platform-page flashcard-study-page"><div class="flashcard-complete"><span class="eyebrow">STUDY SESSION COMPLETE</span><div class="flashcard-complete-icon">✓</div><h1>Nice work!</h1><p>You reviewed '+s.cards.length+' cards in '+escapeHtml(s.title)+'.</p><div class="flashcard-summary-grid"><div><strong>'+known+'</strong><span>Know it</span></div><div><strong>'+needs+'</strong><span>Review again</span></div><div><strong>'+remaining+'</strong><span>Not rated</span></div></div><div class="flashcard-study-actions"><button class="primary-button" id="review-missed-cards">Review cards to revisit</button><button class="secondary-button" id="back-to-flashcard-decks">Back to decks</button></div></div></section>';
+    $("#review-missed-cards")?.addEventListener("click",()=>{const missed=s.cards.filter(item=>s.results[item.id]!=="known");if(!missed.length){showMessage("You marked every card as known!");return;}startFlashcardReview(s.deckKey,missed,s.title+" · Review again");});
+    $("#back-to-flashcard-decks")?.addEventListener("click",()=>{medpathFlashcardSession=null;navigate("flashcards");});return;
   }
-
-  showMessage("Flashcard deck created.");
-
-  await hydrateFlashcards();
+  const status=s.results[card.id];container.innerHTML='<section class="page learning-platform-page flashcard-study-page"><button type="button" class="assessment-back-link" id="exit-flashcard-study">← Back to decks</button><div class="flashcard-study-heading"><div><span class="eyebrow">ACTIVE RECALL · '+escapeHtml(s.title.toUpperCase())+'</span><h1>Take a moment. What do you remember?</h1><p>Try to answer before revealing the back of the card.</p></div><span class="flashcard-counter">'+(s.index+1)+' / '+s.cards.length+'</span></div><div class="flashcard-study-progress"><span style="width:'+((s.index+1)/s.cards.length*100)+'%"></span></div><button type="button" class="flashcard-flip-card'+(s.flipped?" is-flipped":"")+'" id="flashcard-flip-card" aria-label="'+(s.flipped?"Show question":"Reveal answer")+'"><span class="flashcard-face-label">'+(s.flipped?"ANSWER":"QUESTION")+'</span><strong>'+(s.flipped?escapeHtml(card.answer):escapeHtml(card.question))+'</strong><span class="flashcard-tap-hint">'+(s.flipped?"Tap to see question":"Tap to reveal answer")+'</span></button><div class="flashcard-rating-label">'+(s.flipped?"How well did you know it?":"")+'</div><div class="flashcard-rating-actions"><button type="button" class="flashcard-rating review" id="flashcard-review" '+(!s.flipped?"disabled":"")+'>↻ Need to review</button><button type="button" class="flashcard-rating known" id="flashcard-known" '+(!s.flipped?"disabled":"")+'>✓ I know this</button></div><div class="flashcard-bottom-nav"><button type="button" class="secondary-button" id="flashcard-prev" '+(s.index===0?"disabled":"")+' >← Previous</button><span>'+done+' of '+s.cards.length+' rated · '+known+' known</span><button type="button" class="secondary-button" id="flashcard-next">'+(s.index===s.cards.length-1?"Finish":"Skip →")+'</button></div>'+(status?'<p class="flashcard-current-status">Previously marked: <b>'+(status==="known"?"Know it":"Needs review")+'</b></p>':"")+'</section>';
+  $("#exit-flashcard-study")?.addEventListener("click",()=>{medpathFlashcardSession=null;navigate("flashcards");});
+  $("#flashcard-flip-card")?.addEventListener("click",()=>{s.flipped=!s.flipped;renderFlashcardStudy();});
+  $("#flashcard-review")?.addEventListener("click",()=>rateFlashcard("review"));
+  $("#flashcard-known")?.addEventListener("click",()=>rateFlashcard("known"));
+  $("#flashcard-prev")?.addEventListener("click",()=>{if(s.index>0){s.index--;s.flipped=false;renderFlashcardStudy();}});
+  $("#flashcard-next")?.addEventListener("click",()=>{s.index++;s.flipped=false;renderFlashcardStudy();});
 }
-
-async function openFlashcardDeck(
-  deckId
-) {
-  const deck =
-    state.flashcardDecks.find(
-      (item) =>
-        item.id === deckId
-    );
-
-  if (!deck) return;
-
-  state.currentDeck =
-    deck;
-
-  await loadFlashcards(
-    deckId
-  );
-
-  const container =
-    $("#page-container");
-
-  if (!container) return;
-
-  container.innerHTML = `
-    <section class="page">
-
-      <div class="page-header">
-
-        <div>
-
-          <p class="eyebrow">
-            FLASHCARDS
-          </p>
-
-          <h1>
-            ${escapeHtml(
-              deck.title
-            )}
-          </h1>
-
-        </div>
-
-        <button
-          class="secondary-button"
-          id="back-decks"
-        >
-          ← Decks
-        </button>
-
-      </div>
-
-      <div class="panel">
-
-        <div class="panel-header">
-
-          <h2>
-            ${state.flashcards.length}
-            cards
-          </h2>
-
-          <button
-            class="primary-button"
-            id="add-card-button"
-          >
-            + Add Card
-          </button>
-
-        </div>
-
-        <div class="flashcard-list">
-
-          ${
-            state.flashcards.length
-              ? state.flashcards
-                  .map(
-                    (card) => `
-                      <div class="flashcard-item">
-
-                        <strong>
-                          ${escapeHtml(
-                            card.question
-                          )}
-                        </strong>
-
-                        <p>
-                          ${escapeHtml(
-                            card.answer
-                          )}
-                        </p>
-
-                      </div>
-                    `
-                  )
-                  .join("")
-              : `
-                <div class="empty-state">
-                  <div class="empty-icon">
-                    🧠
-                  </div>
-
-                  <p>
-                    This deck has no cards yet.
-                  </p>
-                </div>
-              `
-          }
-
-        </div>
-
-      </div>
-
-    </section>
-  `;
-
-  $("#back-decks")
-    ?.addEventListener(
-      "click",
-      () => navigate("flashcards")
-    );
-
-  $("#add-card-button")
-    ?.addEventListener(
-      "click",
-      () =>
-        addFlashcard(deckId)
-    );
+function rateFlashcard(rating){
+  const s=medpathFlashcardSession;if(!s)return;
+  const card=s.cards[s.index];s.results[card.id]=rating;
+  const progress=getFlashcardProgress();progress[s.deckKey]=s.results;saveFlashcardProgress(progress);
+  s.index++;s.flipped=false;renderFlashcardStudy();
 }
-
-async function addFlashcard(
-  deckId
-) {
-  const question =
-    prompt(
-      "Question:"
-    );
-
-  if (!question?.trim()) return;
-
-  const answer =
-    prompt(
-      "Answer:"
-    );
-
-  if (!answer?.trim()) return;
-
-  const {
-    error
-  } = await supabaseClient
-    .from("flashcards")
-    .insert({
-      deck_id: deckId,
-      question:
-        question.trim(),
-      answer:
-        answer.trim()
-    });
-
-  if (error) {
-    showMessage(
-      error.message ||
-      "Unable to add card.",
-      "error"
-    );
-
-    return;
-  }
-
-  await openFlashcardDeck(
-    deckId
-  );
+async function addFlashcard(deckId){
+  const question=prompt("Question:");if(!question?.trim())return;
+  const answer=prompt("Answer:");if(!answer?.trim())return;
+  const {error}=await supabaseClient.from("flashcards").insert({deck_id:deckId,question:question.trim(),answer:answer.trim()});
+  if(error){showMessage(error.message||"Unable to add card.","error");return;}
+  await openFlashcardDeck(deckId);
 }
 
 /* =========================================================
