@@ -163,3 +163,20 @@ test("course catalog search, filters, and availability messaging are accessible"
   assert.match(styles, /\.catalog-no-results\[hidden\]\{display:none\}/);
   assert.match(styles, /\.catalog-search-clear\[hidden\]\{display:none\}/);
 });
+
+
+test("course learning engine includes modules, lessons, progress, and legacy CNA bridge", () => {
+  const app = read("app.js");
+  const styles = read("style.css");
+  assert.match(app, /const STUDENTHUB_COURSES/);
+  assert.match(app, /function renderCourseDetail\s*\(/);
+  assert.match(app, /function renderLesson\s*\(/);
+  assert.match(app, /function saveCourseProgress\s*\(/);
+  assert.match(app, /studenthub-course-progress:/);
+  assert.match(app, /data-complete-lesson/);
+  assert.match(app, /data-open-cna/);
+  assert.match(app, /navigate\("chapter-tracker"\)/);
+  assert.match(app, /Progress is currently saved on this device/);
+  assert.match(styles, /\.course-lesson-row/);
+  assert.match(styles, /\.lesson-reader/);
+});
