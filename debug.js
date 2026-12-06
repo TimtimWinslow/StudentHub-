@@ -60,7 +60,7 @@
             <div class="debug-logo">🛠️</div>
 
             <div>
-              <h1>StudentHub Debug</h1>
+              <h1>MedPath Debug</h1>
               <p>System diagnostic mode</p>
             </div>
           </div>
@@ -74,7 +74,7 @@
 
             <div id="debug-results">
               <div class="debug-running">
-                Running StudentHub diagnostics...
+                Running MedPath diagnostics...
               </div>
             </div>
 
@@ -114,7 +114,7 @@
             </button>
 
             <button id="continue-debug">
-              Continue to StudentHub
+              Continue to MedPath
             </button>
           </div>
 
