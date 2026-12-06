@@ -5782,7 +5782,7 @@ async function openFlashcardDeck(deckId){
   startFlashcardReview("custom:"+deckId,state.flashcards.map(card=>({id:card.id,question:card.question,answer:card.answer})),deck.title);
 }
 function startFlashcardReview(deckKey,cards,title){
-  medpathFlashcardSession={deckKey,cards,title,index:0,flipped:false,results:{...getFlashcardProgress()[deckKey]||{}}};
+  const saved=getFlashcardProgress()[deckKey]||{};medpathFlashcardSession={deckKey,cards,title,index:0,flipped:false,results:Object.fromEntries(cards.filter(card=>saved[card.id]).map(card=>[card.id,saved[card.id]]))};
   renderFlashcardStudy();
 }
 function renderFlashcardStudy(){
@@ -5807,7 +5807,7 @@ function renderFlashcardStudy(){
 function rateFlashcard(rating){
   const s=medpathFlashcardSession;if(!s)return;
   const card=s.cards[s.index];s.results[card.id]=rating;
-  const progress=getFlashcardProgress();progress[s.deckKey]=s.results;saveFlashcardProgress(progress);
+  const progress=getFlashcardProgress();progress[s.deckKey]={...(progress[s.deckKey]||{}),...s.results};saveFlashcardProgress(progress);
   s.index++;s.flipped=false;renderFlashcardStudy();
 }
 async function addFlashcard(deckId){
