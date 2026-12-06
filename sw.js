@@ -1,4 +1,4 @@
-const CACHE_NAME = "studenthub-shell-v20";
+const CACHE_NAME = "studenthub-shell-v21";
 
 const APP_SHELL = [
   "./",
