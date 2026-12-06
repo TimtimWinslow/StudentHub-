@@ -180,3 +180,22 @@ test("course learning engine includes modules, lessons, progress, and legacy CNA
   assert.match(styles, /\.course-lesson-row/);
   assert.match(styles, /\.lesson-reader/);
 });
+
+
+test("premium home dashboard uses live academic data and accessible quick navigation", () => {
+  const app = read("app.js");
+  const styles = read("style.css");
+  assert.match(app, /function renderHome\s*\(/);
+  assert.match(app, /home-metric-grid/);
+  assert.match(app, /getComputedAcademicSummary\(\)/);
+  assert.match(app, /data-page="catalog"/);
+  assert.match(app, /data-page="assessments"/);
+  assert.match(app, /data-page="flashcards"/);
+  assert.match(app, /data-page="progress"/);
+  assert.match(app, /id="theme-toggle"/);
+  assert.match(app, /\$\("#theme-toggle"\).*toggleTheme/);
+  assert.match(styles, /\.home-hero/);
+  assert.match(styles, /\.home-metric-grid/);
+  assert.match(styles, /@media\(max-width:600px\)/);
+  assert.match(styles, /html\[data-theme="light"\]/);
+});
