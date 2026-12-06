@@ -199,3 +199,18 @@ test("premium home dashboard uses live academic data and accessible quick naviga
   assert.match(styles, /@media\(max-width:600px\)/);
   assert.match(styles, /html\[data-theme="light"\]/);
 });
+
+
+test("premium course catalog retains search, filters, availability, and responsive cards", () => {
+  const app = read("app.js");
+  const styles = read("style.css");
+  assert.match(app, /function renderCourseCatalog\s*\(/);
+  assert.match(app, /catalog-availability-note/);
+  assert.match(app, /catalog-search-clear/);
+  assert.match(app, /aria-pressed/);
+  assert.match(app, /data-pathway-preview/);
+  assert.match(styles, /\.pathway-grid\{display:grid/);
+  assert.match(styles, /\.pathway-card/);
+  assert.match(styles, /@media\(max-width:650px\)/);
+  assert.match(styles, /html\[data-theme="light"\]/);
+});
