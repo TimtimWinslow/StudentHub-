@@ -229,3 +229,5 @@ test("My Learning dashboard shows resumable lessons, real progress, module break
  assert.match(styles,/\.my-learning-lesson-row/);
  assert.match(styles,/@media\(max-width:650px\)/);
 });
+
+test("MedPath CNA practice assessment includes questions, feedback, score review, and local-only history",()=>{const app=read("app.js");const styles=read("style.css");assert.match(app,/MEDPATH_FOUNDATIONS_ASSESSMENT/);assert.match(app,/function renderAssessmentQuestion/);assert.match(app,/function renderAssessmentResults/);assert.match(app,/function attachAssessmentEvents/);assert.match(app,/medpath-assessment-history:/);assert.match(app,/not a state certification exam/);assert.match(styles,/\.assessment-question-card/);assert.match(styles,/\.assessment-choice\.is-correct/);});
