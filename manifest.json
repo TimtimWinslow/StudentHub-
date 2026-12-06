@@ -1,6 +1,6 @@
 {
-  "name": "StudentHub",
-  "short_name": "StudentHub",
+  "name": "MedPath",
+  "short_name": "MedPath",
   "description": "A premium healthcare learning platform for students, professionals, educators, and organizations.",
   "start_url": "./?source=pwa",
   "scope": "./",
@@ -41,7 +41,7 @@
       "purpose": "maskable"
     },
     {
-      "src": "assets/studenthub-mark.svg",
+      "src": "assets/medpath-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
