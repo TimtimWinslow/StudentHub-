@@ -92,6 +92,9 @@ const state = {
   publicPrivacySettings: {},
 
   currentClassId: null,
+  currentCourseId: "cna-foundations",
+  currentLessonId: null,
+  courseProgress: [],
   calendarDate: new Date(),
 
   timer: {
@@ -2694,6 +2697,12 @@ function renderPageContent() {
     case "catalog":
       return renderCourseCatalog();
 
+    case "course-detail":
+      return renderCourseDetail();
+
+    case "lesson":
+      return renderLesson();
+
     case "my-learning":
       return renderMyLearning();
 
@@ -2771,6 +2780,11 @@ async function hydratePage(page) {
 
   if (page === "catalog") attachCatalogEvents();
 
+  if (page === "course-detail" || page === "lesson" || page === "my-learning") {
+    loadCourseProgress();
+    attachLearningEngineEvents();
+  }
+
   if (page === "calendar") {
     await hydrateCalendar();
   }
@@ -2846,11 +2860,199 @@ const STUDENTHUB_PATHWAYS=[
 {id:"professional",category:"professional",title:"Professional Development",subtitle:"Build communication, leadership, and workplace skills.",roles:"Every healthcare professional",icon:"◇",detail:"A pathway preview for professional development. Courses will appear here when published."},
 {id:"exploring",category:"professional",title:"Explore Healthcare",subtitle:"Discover healthcare roles and plan your learning journey.",roles:"Future healthcare students",icon:"◎",detail:"A starting point for people exploring healthcare careers. Introductory learning content can be added here."}
 ];
+
+/* =========================================================
+   COURSE LEARNING ENGINE — INITIAL CNA COURSE
+   Progress is intentionally device-local until the secure
+   learning-progress database migration is verified.
+   ========================================================= */
+
+const STUDENTHUB_COURSES = [{
+  id: "cna-foundations",
+  title: "CNA Foundations",
+  subtitle: "A guided introduction to nursing assistant care.",
+  profession: "Certified Nursing Assistant",
+  level: "Foundational",
+  estimatedMinutes: 75,
+  description: "Build a strong foundation in the role of the nursing assistant, resident rights, infection prevention, safety, personal care, and communication.",
+  modules: [
+    {
+      id: "cna-role",
+      title: "Module 1 · The CNA Role & Person-Centered Care",
+      description: "Understand your responsibilities and the importance of dignity, choice, and communication.",
+      lessons: [
+        { id: "cna-role-1", title: "The Nursing Assistant's Role", minutes: 8, sections: [
+          { heading: "Your role on the care team", body: "Nursing assistants provide hands-on support with activities of daily living, observe changes, report concerns, and help maintain a safe, respectful environment. You work under the direction of licensed nursing staff and follow the care plan, facility policies, and your authorized scope of practice." },
+          { heading: "Know your boundaries", body: "Do not perform tasks you have not been trained and authorized to perform. When a request is outside your role or you are unsure, pause and ask the nurse for direction. Never guess, change a treatment plan, or make promises about clinical outcomes." },
+          { heading: "Observation matters", body: "You spend meaningful time with residents. Notice changes in appearance, behavior, appetite, mobility, skin condition, comfort, and usual routines. Report new or worsening concerns promptly to the nurse, using clear and objective descriptions." }
+        ]},
+        { id: "cna-role-2", title: "Resident Rights & Person-Centered Care", minutes: 9, sections: [
+          { heading: "Dignity, privacy, and choice", body: "Treat each person as an individual. Knock before entering, explain care before beginning, provide privacy, use the person's preferred name, and support reasonable choices about daily routines whenever possible." },
+          { heading: "Respect and independence", body: "Encourage residents to do what they can safely do for themselves. Offer assistance without rushing or taking over. Respect cultural preferences, communication needs, personal belongings, and the right to refuse care." },
+          { heading: "If care is refused", body: "Stay calm, listen, and do not argue or force care. Explain the purpose in a respectful way, preserve the person's dignity, and report the refusal to the nurse according to facility policy." }
+        ]}
+      ]
+    },
+    {
+      id: "cna-safety",
+      title: "Module 2 · Infection Prevention & Safety",
+      description: "Practice everyday habits that reduce risk and protect residents and staff.",
+      lessons: [
+        { id: "cna-safety-1", title: "Hand Hygiene & Standard Precautions", minutes: 10, sections: [
+          { heading: "Hand hygiene comes first", body: "Clean your hands at the moments required by your training and facility policy, including before and after resident contact, after removing gloves, and after contact with potentially contaminated surfaces. Use soap and water or an approved alcohol-based hand rub as appropriate to the situation." },
+          { heading: "Standard precautions", body: "Treat blood, body fluids, non-intact skin, and mucous membranes as potentially infectious. Select personal protective equipment based on the expected exposure and follow the facility's instructions for putting it on and removing it safely." },
+          { heading: "Gloves are not hand hygiene", body: "Change gloves between tasks and residents as required. Remove gloves without contaminating your hands, then perform hand hygiene. Never wash or reuse disposable gloves." }
+        ]},
+        { id: "cna-safety-2", title: "Resident Safety & Fall Prevention", minutes: 9, sections: [
+          { heading: "Prepare the environment", body: "Keep walkways clear, place needed items within reach, ensure adequate lighting, and follow the care plan for footwear, mobility aids, and transfer assistance. Check that the call light is accessible before leaving." },
+          { heading: "Follow the care plan", body: "Use the transfer method and level of assistance documented for the resident. Do not improvise a lift or transfer when equipment, staff, or instructions are missing. Ask for help when a task requires it." },
+          { heading: "Respond to a fall", body: "Stay with the resident, call for the nurse and follow facility emergency procedures. Do not move the person unless there is immediate danger or the response protocol directs it. Report what you observed without guessing about injuries." }
+        ]}
+      ]
+    },
+    {
+      id: "cna-daily-care",
+      title: "Module 3 · Daily Care & Communication",
+      description: "Support comfort and independence while communicating important observations.",
+      lessons: [
+        { id: "cna-daily-1", title: "Personal Care, Comfort & Dignity", minutes: 10, sections: [
+          { heading: "Plan before you begin", body: "Review the care plan, gather supplies, explain each step, and provide privacy. Encourage the resident to participate as much as they safely can. Keep the person covered except for the area being cared for." },
+          { heading: "Respect preferences", body: "Ask about preferences and explain options. Use gentle, respectful communication and allow enough time. Be alert for pain, shortness of breath, dizziness, skin changes, or distress and report concerns to the nurse." },
+          { heading: "Finish safely", body: "Leave the resident comfortable, the bed and equipment in the position required by the care plan, personal items and call light within reach, and the area clean and safe. Perform hand hygiene." }
+        ]},
+        { id: "cna-daily-2", title: "Observation, Reporting & Team Communication", minutes: 9, sections: [
+          { heading: "Be specific and objective", body: "Describe what you saw, heard, or measured rather than making assumptions. For example, report that a resident ate only a few bites of lunch rather than labeling the resident as uncooperative." },
+          { heading: "Use the right communication path", body: "Report urgent changes immediately to the nurse. Follow facility procedures for routine observations, documentation, and handoff communication. Protect confidential information and discuss resident details only with authorized people for care-related reasons." },
+          { heading: "Close the loop", body: "If you report a concern, make sure the appropriate staff member receives the message. If the resident's condition worsens or you do not receive needed direction, escalate according to facility policy." }
+        ]}
+      ]
+    }
+  ]
+}];
+
+function getActiveCourse() {
+  return STUDENTHUB_COURSES.find(course => course.id === state.currentCourseId) || STUDENTHUB_COURSES[0];
+}
+
+function getCourseLessons(course = getActiveCourse()) {
+  return course.modules.flatMap(module => module.lessons.map(lesson => ({ ...lesson, moduleId: module.id, moduleTitle: module.title })));
+}
+
+function getCourseProgressStorageKey() {
+  return "studenthub-course-progress:" + String(state.user?.id || "guest");
+}
+
+function loadCourseProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(getCourseProgressStorageKey()) || "[]");
+    state.courseProgress = Array.isArray(saved) ? saved.filter(id => typeof id === "string") : [];
+  } catch (error) {
+    console.warn("Course progress could not be loaded from this device:", error);
+    state.courseProgress = [];
+  }
+  return state.courseProgress;
+}
+
+function saveCourseProgress() {
+  try {
+    localStorage.setItem(getCourseProgressStorageKey(), JSON.stringify(state.courseProgress));
+    return true;
+  } catch (error) {
+    console.warn("Course progress could not be saved on this device:", error);
+    showMessage("Progress could not be saved on this device.", "error");
+    return false;
+  }
+}
+
+function getCourseProgressSummary(course = getActiveCourse()) {
+  const lessons = getCourseLessons(course);
+  const completed = lessons.filter(lesson => state.courseProgress.includes(lesson.id)).length;
+  return { completed, total: lessons.length, percent: lessons.length ? Math.round(completed / lessons.length * 100) : 0 };
+}
+
+function renderCourseProgress(course = getActiveCourse()) {
+  const progress = getCourseProgressSummary(course);
+  return `<div class="course-progress-block"><div class="course-progress-label"><strong>${progress.percent}% complete</strong><span>${progress.completed} of ${progress.total} lessons</span></div><div class="course-progress-track" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress.percent}"><span style="width:${progress.percent}%"></span></div></div>`;
+}
+
+function renderCourseDetail() {
+  const course = getActiveCourse();
+  const progress = getCourseProgressSummary(course);
+  const modules = course.modules.map((module, index) => `
+    <section class="course-module">
+      <div class="course-module-heading"><div><span class="eyebrow">MODULE ${index + 1}</span><h2>${escapeHtml(module.title.replace(/^Module \d+ · /, ""))}</h2><p>${escapeHtml(module.description)}</p></div><span class="course-module-count">${module.lessons.length} lessons</span></div>
+      <div class="course-lesson-list">${module.lessons.map((lesson, lessonIndex) => {
+        const done = state.courseProgress.includes(lesson.id);
+        return `<button class="course-lesson-row" type="button" data-open-lesson="${lesson.id}"><span class="course-lesson-number ${done ? "complete" : ""}">${done ? "✓" : String(lessonIndex + 1).padStart(2,"0")}</span><span class="course-lesson-copy"><strong>${escapeHtml(lesson.title)}</strong><small>${lesson.minutes} min · Reading lesson</small></span><span class="course-lesson-status">${done ? "Completed" : "Start lesson"} →</span></button>`;
+      }).join("")}</div>
+    </section>`).join("");
+  return `<section class="page learning-platform-page course-engine-page">
+    <button class="course-back-link" type="button" data-page="catalog">← Course Catalog</button>
+    <div class="course-hero"><div><span class="eyebrow">CNA LEARNING PATHWAY · FOUNDATIONAL</span><h1>${escapeHtml(course.title)}</h1><p>${escapeHtml(course.description)}</p><div class="course-hero-meta"><span>${course.modules.length} modules</span><span>${progress.total} lessons</span><span>${course.estimatedMinutes} min estimated</span></div></div><div class="course-hero-icon">${iconSvg("book",36)}</div></div>
+    <div class="course-progress-panel"><div class="course-progress-top"><div><span class="eyebrow">YOUR PROGRESS</span><h2>Keep moving forward</h2></div><strong>${progress.percent}%</strong></div>${renderCourseProgress(course)}<p>Progress is currently saved on this device for your account. It is not yet synced across devices.</p></div>
+    <div class="course-module-list">${modules}</div>
+    <p class="catalog-footnote">Educational study material only. Follow your instructor, current facility policies, care plans, and applicable scope-of-practice requirements. This course does not issue a credential or replace required training or state testing.</p>
+  </section>`;
+}
+
+function renderLesson() {
+  const course = getActiveCourse();
+  const lessons = getCourseLessons(course);
+  const index = lessons.findIndex(lesson => lesson.id === state.currentLessonId);
+  const lesson = lessons[index];
+  if (!lesson) return renderCourseDetail();
+  const done = state.courseProgress.includes(lesson.id);
+  const sections = lesson.sections.map(section => `<section class="lesson-content-section"><h2>${escapeHtml(section.heading)}</h2><p>${escapeHtml(section.body)}</p></section>`).join("");
+  return `<section class="page learning-platform-page course-engine-page">
+    <button class="course-back-link" type="button" data-page="course-detail">← Back to ${escapeHtml(course.title)}</button>
+    <div class="lesson-layout">
+      <article class="lesson-reader">
+        <div class="lesson-reader-top"><span class="eyebrow">${escapeHtml(lesson.moduleTitle)}</span><span class="lesson-duration">${lesson.minutes} min read</span></div>
+        <h1>${escapeHtml(lesson.title)}</h1>
+        <p class="lesson-intro">Build your understanding, then mark this lesson complete when you're ready.</p>
+        <div class="lesson-content">${sections}</div>
+        <div class="lesson-completion-panel"><div><strong>${done ? "Lesson completed" : "Finished reading?"}</strong><p>${done ? "Your progress is saved on this device." : "Mark this lesson complete to update your course progress."}</p></div><button class="primary-button" type="button" data-complete-lesson="${lesson.id}" ${done ? "disabled" : ""}>${done ? "✓ Completed" : "Mark as complete"}</button></div>
+        <div class="lesson-pagination"><button class="secondary-button" type="button" data-lesson-index="${index - 1}" ${index === 0 ? "disabled" : ""}>← Previous lesson</button><button class="primary-button" type="button" data-lesson-index="${index + 1}" ${index === lessons.length - 1 ? "disabled" : ""}>Next lesson →</button></div>
+      </article>
+      <aside class="lesson-sidebar"><span class="eyebrow">COURSE PROGRESS</span><h2>${escapeHtml(course.title)}</h2>${renderCourseProgress(course)}<p>${index + 1} of ${lessons.length} lessons</p><button class="course-sidebar-link" type="button" data-page="course-detail">View all modules and lessons →</button></aside>
+    </div>
+  </section>`;
+}
+
+function attachLearningEngineEvents() {
+  document.querySelectorAll("[data-open-course]").forEach(button => button.addEventListener("click", () => {
+    state.currentCourseId = button.dataset.openCourse || "cna-foundations";
+    navigate("course-detail");
+  }));
+  document.querySelectorAll("[data-open-lesson]").forEach(button => button.addEventListener("click", () => {
+    state.currentLessonId = button.dataset.openLesson;
+    navigate("lesson");
+  }));
+  document.querySelectorAll("[data-complete-lesson]").forEach(button => button.addEventListener("click", () => {
+    const lessonId = button.dataset.completeLesson;
+    if (!state.courseProgress.includes(lessonId)) {
+      state.courseProgress = [...state.courseProgress, lessonId];
+      if (saveCourseProgress()) {
+        showMessage("Lesson marked complete.");
+        renderAppShell();
+        attachLearningEngineEvents();
+      }
+    }
+  }));
+  document.querySelectorAll("[data-lesson-index]").forEach(button => button.addEventListener("click", () => {
+    const nextIndex = Number(button.dataset.lessonIndex);
+    const lessons = getCourseLessons();
+    if (Number.isInteger(nextIndex) && lessons[nextIndex]) {
+      state.currentLessonId = lessons[nextIndex].id;
+      navigate("lesson");
+    }
+  }));
+}
+
 function renderCourseCatalog(){return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">LEARN WITHOUT LIMITS</span><h1>Course Catalog</h1><p>Explore learning pathways across the healthcare community.</p></div><div class="catalog-intro-mark">${iconSvg("catalog",30)}</div></div><div class="catalog-availability-note"><span class="catalog-availability-dot"></span><div><strong>Start learning today</strong><p>The current live learning workspace is the existing CNA program. Other pathways are previews while their courses are being developed.</p></div></div><div class="catalog-toolbar"><label class="catalog-search-wrap">${iconSvg("search",18)}<input id="catalog-search" type="search" placeholder="Search roles, professions, or pathways..." aria-label="Search healthcare pathways"><button id="catalog-search-clear" class="catalog-search-clear" type="button" aria-label="Clear search" hidden>${iconSvg("close",16)}</button></label></div><div class="catalog-filters" role="group" aria-label="Filter pathways"><button class="catalog-filter active" type="button" data-filter="all" aria-pressed="true">All pathways</button><button class="catalog-filter" type="button" data-filter="nursing" aria-pressed="false">Nursing</button><button class="catalog-filter" type="button" data-filter="ems" aria-pressed="false">Emergency services</button><button class="catalog-filter" type="button" data-filter="allied" aria-pressed="false">Allied health</button><button class="catalog-filter" type="button" data-filter="diagnostics" aria-pressed="false">Diagnostics</button><button class="catalog-filter" type="button" data-filter="rehab" aria-pressed="false">Rehabilitation</button><button class="catalog-filter" type="button" data-filter="professional" aria-pressed="false">Professional development</button></div><div class="catalog-results-heading"><div><span class="eyebrow">DISCOVER YOUR DIRECTION</span><h2>Healthcare learning pathways</h2></div><span id="catalog-result-count" aria-live="polite">8 pathways</span></div><div class="pathway-grid" id="pathway-grid">${STUDENTHUB_PATHWAYS.map(renderPathwayCard).join("")}</div><div class="catalog-no-results" id="catalog-no-results" hidden><span>${iconSvg("search",24)}</span><h3>No pathways found</h3><p>Try another search term or choose a different category.</p><button class="secondary-button" id="catalog-reset" type="button">Clear filters</button></div><p class="catalog-footnote">Pathway previews show areas StudentHub is designed to support. Course availability depends on published learning content; no enrollment, completion, or credential is implied.</p></section>`;}
-function renderPathwayCard(p){return `<article class="pathway-card" data-category="${p.category}" data-search="${escapeHtml((p.title+" "+p.subtitle+" "+p.roles+" "+p.detail).toLowerCase())}"><div class="pathway-card-top"><span class="pathway-icon">${p.icon}</span><span class="pathway-status ${p.available?"available":""}">${p.available?"CNA learning available":"Pathway preview"}</span></div><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.subtitle)}</p><div class="pathway-roles">${escapeHtml(p.roles)}</div><div class="pathway-card-bottom">${p.available?'<button class="pathway-action" type="button" data-open-cna>Open CNA learning <span>→</span></button>':'<button class="pathway-action secondary" type="button" data-pathway-preview="'+p.id+'" aria-expanded="false">Explore pathway <span>→</span></button>'}</div><div class="pathway-detail" id="pathway-detail-${p.id}" hidden>${escapeHtml(p.detail)}</div></article>`;}
-function attachCatalogEvents(){const grid=$("#pathway-grid");if(!grid)return;const search=$("#catalog-search");const clearSearch=$("#catalog-search-clear");const noResults=$("#catalog-no-results");const count=$("#catalog-result-count");let filter="all";const update=()=>{const q=(search?.value||"").trim().toLowerCase();let n=0;grid.querySelectorAll(".pathway-card").forEach(card=>{const show=(filter==="all"||card.dataset.category===filter)&&(!q||card.dataset.search.includes(q));card.hidden=!show;if(show)n++;});if(count)count.textContent=n+" of "+STUDENTHUB_PATHWAYS.length+" pathways";if(noResults)noResults.hidden=n!==0;if(clearSearch)clearSearch.hidden=!q;};const setFilter=(next)=>{filter=next;document.querySelectorAll("[data-filter]").forEach(btn=>{const active=btn.dataset.filter===filter;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));});update();};search?.addEventListener("input",update);clearSearch?.addEventListener("click",()=>{if(search)search.value="";search?.focus();update();});document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>setFilter(btn.dataset.filter)));$("#catalog-reset")?.addEventListener("click",()=>{if(search)search.value="";setFilter("all");});grid.querySelectorAll("[data-open-cna]").forEach(btn=>btn.addEventListener("click",()=>navigate("chapter-tracker")));grid.querySelectorAll("[data-pathway-preview]").forEach(btn=>btn.addEventListener("click",()=>{const detail=grid.querySelector("#pathway-detail-"+btn.dataset.pathway);if(detail){detail.hidden=!detail.hidden;btn.setAttribute("aria-expanded",String(!detail.hidden));btn.innerHTML=detail.hidden?'Explore pathway <span>→</span>':'Close preview <span>↑</span>';}}));}
-function renderMyLearning(){const classes=state.classes||[];return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">YOUR PERSONAL WORKSPACE</span><h1>My Learning</h1><p>Pick up where you left off and keep your learning organized.</p></div><div class="catalog-intro-mark">${iconSvg("my-learning",30)}</div></div><div class="my-learning-summary"><div><strong>${classes.length}</strong><span>Available class${classes.length===1?"":"es"}</span></div><div><strong>One place</strong><span>For your learning progress</span></div><button class="primary-button" type="button" data-page="catalog">Explore pathways ${iconSvg("catalog",16)}</button></div>${classes.length?`<div class="catalog-results-heading"><div><span class="eyebrow">YOUR CURRENT PROGRAMS</span><h2>Class learning</h2></div></div><div class="my-learning-list">${classes.map(c=>`<article class="my-learning-card"><span class="pathway-icon">${iconSvg("book",22)}</span><div><h3>${escapeHtml(c.name||c.title||"Healthcare class")}</h3><p>Class workspace · Existing StudentHub learning</p></div><button type="button" class="pathway-action" data-page="chapter-tracker">Open study tools →</button></article>`).join("")}</div>`:`<div class="learning-empty-state"><span>${iconSvg("book",30)}</span><h2>Your learning starts here</h2><p>When you have a class or course available, it will appear in this space. Browse the catalog to explore healthcare learning pathways.</p><button class="primary-button" type="button" data-page="catalog">Browse Course Catalog →</button></div>`}</section>`;}
-function renderAssessmentsHub(){return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">PRACTICE · PREPARE · GROW</span><h1>Assessments & Practice</h1><p>Build confidence with the study and assessment tools already available in StudentHub.</p></div><div class="catalog-intro-mark">${iconSvg("assessments",30)}</div></div><div class="learning-tool-grid"><button class="learning-tool-card" type="button" data-page="quiz-maker"><span>${iconSvg("quiz-maker",24)}</span><strong>Quiz Maker</strong><small>Create and practice with question sets.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="flashcards"><span>${iconSvg("flashcards",24)}</span><strong>Flashcards</strong><small>Review concepts with study decks.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="chapter-tracker"><span>${iconSvg("chapter-tracker",24)}</span><strong>Chapter Tracker</strong><small>Track progress through your current class material.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="gradebook"><span>${iconSvg("gradebook",24)}</span><strong>Gradebook</strong><small>Review scores recorded in your existing class.</small><em>Open tool →</em></button></div><p class="catalog-footnote">Assessment tools and recorded scores depend on the classes and content available to your account.</p></section>`;}
+function renderPathwayCard(p){return `<article class="pathway-card" data-category="${p.category}" data-search="${escapeHtml((p.title+" "+p.subtitle+" "+p.roles+" "+p.detail).toLowerCase())}"><div class="pathway-card-top"><span class="pathway-icon">${p.icon}</span><span class="pathway-status ${p.available?"available":""}">${p.available?"CNA learning available":"Pathway preview"}</span></div><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.subtitle)}</p><div class="pathway-roles">${escapeHtml(p.roles)}</div><div class="pathway-card-bottom">${p.available?'<button class="pathway-action" type="button" data-open-course="cna-foundations">Explore CNA course <span>→</span></button><button class="pathway-action secondary" type="button" data-open-cna>Open chapter tracker <span>→</span></button>':'<button class="pathway-action secondary" type="button" data-pathway-preview="'+p.id+'" aria-expanded="false">Explore pathway <span>→</span></button>'}</div><div class="pathway-detail" id="pathway-detail-${p.id}" hidden>${escapeHtml(p.detail)}</div></article>`;}
+function attachCatalogEvents(){const grid=$("#pathway-grid");if(!grid)return;const search=$("#catalog-search");const clearSearch=$("#catalog-search-clear");const noResults=$("#catalog-no-results");const count=$("#catalog-result-count");let filter="all";const update=()=>{const q=(search?.value||"").trim().toLowerCase();let n=0;grid.querySelectorAll(".pathway-card").forEach(card=>{const show=(filter==="all"||card.dataset.category===filter)&&(!q||card.dataset.search.includes(q));card.hidden=!show;if(show)n++;});if(count)count.textContent=n+" of "+STUDENTHUB_PATHWAYS.length+" pathways";if(noResults)noResults.hidden=n!==0;if(clearSearch)clearSearch.hidden=!q;};const setFilter=(next)=>{filter=next;document.querySelectorAll("[data-filter]").forEach(btn=>{const active=btn.dataset.filter===filter;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));});update();};search?.addEventListener("input",update);clearSearch?.addEventListener("click",()=>{if(search)search.value="";search?.focus();update();});document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>setFilter(btn.dataset.filter)));$("#catalog-reset")?.addEventListener("click",()=>{if(search)search.value="";setFilter("all");});grid.querySelectorAll("[data-open-course]").forEach(btn=>btn.addEventListener("click",()=>{state.currentCourseId=btn.dataset.openCourse||"cna-foundations";navigate("course-detail");}));grid.querySelectorAll("[data-open-cna]").forEach(btn=>btn.addEventListener("click",()=>navigate("chapter-tracker")));grid.querySelectorAll("[data-pathway-preview]").forEach(btn=>btn.addEventListener("click",()=>{const detail=grid.querySelector("#pathway-detail-"+btn.dataset.pathway);if(detail){detail.hidden=!detail.hidden;btn.setAttribute("aria-expanded",String(!detail.hidden));btn.innerHTML=detail.hidden?'Explore pathway <span>→</span>':'Close preview <span>↑</span>';}}));}
+function renderMyLearning(){const classes=state.classes||[];const course=getActiveCourse();const progress=getCourseProgressSummary(course);return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">YOUR PERSONAL WORKSPACE</span><h1>My Learning</h1><p>Pick up where you left off and keep your learning organized.</p></div><div class="catalog-intro-mark">${iconSvg("my-learning",30)}</div></div><div class="my-learning-summary"><div><strong>${classes.length+1}</strong><span>Learning spaces</span></div><div><strong>${progress.percent}%</strong><span>CNA course progress</span></div><button class="primary-button" type="button" data-page="catalog">Explore pathways ${iconSvg("catalog",16)}</button></div><div class="catalog-results-heading"><div><span class="eyebrow">AVAILABLE COURSE</span><h2>Your learning</h2></div></div><article class="my-learning-card course-my-learning-card"><span class="pathway-icon">${iconSvg("book",22)}</span><div><h3>${escapeHtml(course.title)}</h3><p>${progress.completed} of ${progress.total} lessons completed · Saved on this device</p>${renderCourseProgress(course)}</div><button type="button" class="pathway-action" data-open-course="cna-foundations">${progress.completed?"Continue course":"Start course"} →</button></article>${classes.length?`<div class="catalog-results-heading"><div><span class="eyebrow">EXISTING CLASS WORKSPACES</span><h2>Class learning</h2></div></div><div class="my-learning-list">${classes.map(c=>`<article class="my-learning-card"><span class="pathway-icon">${iconSvg("book",22)}</span><div><h3>${escapeHtml(c.name||c.title||"Healthcare class")}</h3><p>Existing StudentHub class workspace</p></div><button type="button" class="pathway-action" data-page="chapter-tracker">Open chapter tracker →</button></article>`).join("")}</div>`:""}<p class="catalog-footnote">Course progress is currently stored in this browser on this device. Cloud synchronization will be added after the learning-progress database and security policies are verified.</p></section>`;}function renderAssessmentsHub(){return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">PRACTICE · PREPARE · GROW</span><h1>Assessments & Practice</h1><p>Build confidence with the study and assessment tools already available in StudentHub.</p></div><div class="catalog-intro-mark">${iconSvg("assessments",30)}</div></div><div class="learning-tool-grid"><button class="learning-tool-card" type="button" data-page="quiz-maker"><span>${iconSvg("quiz-maker",24)}</span><strong>Quiz Maker</strong><small>Create and practice with question sets.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="flashcards"><span>${iconSvg("flashcards",24)}</span><strong>Flashcards</strong><small>Review concepts with study decks.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="chapter-tracker"><span>${iconSvg("chapter-tracker",24)}</span><strong>Chapter Tracker</strong><small>Track progress through your current class material.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="gradebook"><span>${iconSvg("gradebook",24)}</span><strong>Gradebook</strong><small>Review scores recorded in your existing class.</small><em>Open tool →</em></button></div><p class="catalog-footnote">Assessment tools and recorded scores depend on the classes and content available to your account.</p></section>`;}
 function renderCredentialsHub(){return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">PROFESSIONAL GROWTH</span><h1>Credentials & Continuing Education</h1><p>A home for learning completions, professional development, and future renewal support.</p></div><div class="catalog-intro-mark">${iconSvg("credentials",30)}</div></div><div class="credentials-info-panel"><span>${iconSvg("credentials",30)}</span><div><h2>Build your professional learning record</h2><p>StudentHub is being expanded to support course completion records and continuing education workflows across healthcare professions.</p><p>Accreditation, CE approval, and credential issuance will only be displayed when formally verified and supported.</p></div></div><div class="learning-tool-grid"><button class="learning-tool-card" type="button" data-page="my-learning"><span>${iconSvg("book",24)}</span><strong>Course completions</strong><small>Find your available learning in My Learning.</small><em>View My Learning →</em></button><button class="learning-tool-card" type="button" data-page="profile"><span>${iconSvg("profile",24)}</span><strong>Professional profile</strong><small>Review your profile and learning identity.</small><em>View profile →</em></button></div></section>`;}
 /* =========================================================
    HOME
