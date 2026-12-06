@@ -300,7 +300,7 @@ function getPublicPrivacySettings(userId) {
   return state.publicPrivacySettings?.[String(userId)] || null;
 }
 
-function showLoading(message = "Loading StudentHub...") {
+function showLoading(message = "Loading MedPath...") {
   const app = $("#app");
 
   if (!app) return;
@@ -308,7 +308,7 @@ function showLoading(message = "Loading StudentHub...") {
   app.innerHTML = `
     <div class="loading-screen">
       <div class="loading-spinner"></div>
-      <div class="loading-title">StudentHub</div>
+      <div class="loading-title">MedPath</div>
       <div class="loading-message">${escapeHtml(message)}</div>
     </div>
   `;
@@ -328,7 +328,7 @@ function showBootError(error) {
     <div class="boot-error">
       <div class="boot-error-card">
         <div class="boot-error-icon">⚠️</div>
-        <h1>StudentHub couldn't load</h1>
+        <h1>MedPath couldn't load</h1>
         <p>${escapeHtml(message)}</p>
         <button class="primary-button" id="retry-app">
           Try Again
@@ -710,10 +710,10 @@ function renderLogin() {
       <div class="auth-card">
 
         <div class="auth-logo">
-          <div class="auth-logo-mark"><img src="assets/studenthub-mark.svg" alt="StudentHub logo" /></div>
+          <div class="auth-logo-mark"><img src="assets/studenthub-mark.svg" alt="MedPath logo" /></div>
 
           <div>
-            <h1>StudentHub</h1>
+            <h1>MedPath</h1>
             <p>
               Healthcare education for every stage of your career.
             </p>
@@ -722,7 +722,7 @@ function renderLogin() {
 
         <div class="auth-heading">
           <h2>Welcome back</h2>
-          <p>Sign in to continue to StudentHub.</p>
+          <p>Sign in to continue to MedPath.</p>
         </div>
 
         <form id="login-form">
@@ -821,9 +821,9 @@ function renderSignUp() {
     <div class="auth-page">
       <div class="auth-card">
         <div class="auth-logo">
-          <div class="auth-logo-mark"><img src="assets/studenthub-mark.svg" alt="StudentHub logo" /></div>
+          <div class="auth-logo-mark"><img src="assets/studenthub-mark.svg" alt="MedPath logo" /></div>
           <div>
-            <h1>StudentHub</h1>
+            <h1>MedPath</h1>
             <p>Healthcare education for every stage of your career.</p>
           </div>
         </div>
@@ -965,9 +965,9 @@ function renderSignupConfirmation(email = "") {
     <div class="auth-page">
       <div class="auth-card auth-confirmation-card">
         <div class="auth-logo">
-          <div class="auth-logo-mark"><img src="assets/studenthub-mark.svg" alt="StudentHub logo" /></div>
+          <div class="auth-logo-mark"><img src="assets/studenthub-mark.svg" alt="MedPath logo" /></div>
           <div>
-            <h1>StudentHub</h1>
+            <h1>MedPath</h1>
             <p>Healthcare education for every stage of your career.</p>
           </div>
         </div>
@@ -980,7 +980,7 @@ function renderSignupConfirmation(email = "") {
         </div>
 
         <div class="auth-confirmation-copy">
-          <p>Open the email and tap the confirmation link to activate your StudentHub account.</p>
+          <p>Open the email and tap the confirmation link to activate your MedPath account.</p>
           <p>Don't see it? Check your spam or junk folder.</p>
         </div>
 
@@ -1045,16 +1045,16 @@ function renderResetPassword() {
     <div class="auth-page">
       <div class="auth-card">
         <div class="auth-logo">
-          <div class="auth-logo-mark"><img src="assets/studenthub-mark.svg" alt="StudentHub logo" /></div>
+          <div class="auth-logo-mark"><img src="assets/studenthub-mark.svg" alt="MedPath logo" /></div>
           <div>
-            <h1>StudentHub</h1>
+            <h1>MedPath</h1>
             <p>Healthcare education for every stage of your career.</p>
           </div>
         </div>
 
         <div class="auth-heading">
           <h2>Set a new password</h2>
-          <p>Choose a new password for your StudentHub account.</p>
+          <p>Choose a new password for your MedPath account.</p>
         </div>
 
         <form id="reset-password-form">
@@ -1248,7 +1248,7 @@ function getClassProgram(classItem) {
 function getClassLabel(classItem) {
   const program = getClassProgram(classItem);
 
-  // The current StudentHub class is the CNA program.
+  // The current MedPath class is the CNA program.
   // Keep the visible class selector as "CNA" even if the
   // existing Supabase class name is something like "Fall 2026".
   if (isCnaProgram(program)) return "CNA";
@@ -2080,8 +2080,8 @@ function renderSidebar() {
   return `
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
-        <div class="brand-mark"><img src="assets/studenthub-mark.svg" alt="StudentHub logo" /></div>
-        <div class="brand-text"><strong>StudentHub</strong><span>Healthcare Learning Platform</span></div>
+        <div class="brand-mark"><img src="assets/studenthub-mark.svg" alt="MedPath logo" /></div>
+        <div class="brand-text"><strong>MedPath</strong><span>Healthcare Learning Platform</span></div>
       </div>
       <nav class="sidebar-nav">
         <div class="nav-section-label">WORKSPACE</div>
@@ -2111,7 +2111,7 @@ function renderSidebar() {
           ${navButton("study-timer","◷","Study Timer")}
           ${navButton("study-checklist","☑","Study Checklist")}
         </div>
-        ${navButton("install","▣","Install StudentHub")}
+        ${navButton("install","▣","Install MedPath")}
         ${state.isAdmin ? `<div class="nav-section-label">ADMINISTRATION</div>${navButton("admin","⬡","Admin Console")}` : ""}
       </nav>
       <div class="sidebar-footer">
@@ -2153,7 +2153,7 @@ function navButton(page, icon, label) {
    INSTALL STUDENTHUB
    ========================================================= */
 
-function renderInstallStudentHub() {
+function renderInstallMedPath() {
   const standalone =
     window.matchMedia?.("(display-mode: standalone)")?.matches ||
     window.navigator.standalone === true;
@@ -2169,7 +2169,7 @@ function renderInstallStudentHub() {
       </div>
       <section class="panel install-panel">
         <div class="install-hero">
-          <div class="install-logo"><img src="assets/studenthub-mark.svg" alt="StudentHub logo"></div>
+          <div class="install-logo"><img src="assets/studenthub-mark.svg" alt="MedPath logo"></div>
           <div>
             <h2>${standalone ? "Student Hub App is already installed" : "Take Student Hub App with you"}</h2>
             <p>${standalone ? "You're currently using the installed Student Hub App." : "Student Hub App for quick access from your Home Screen."}</p>
@@ -2184,24 +2184,24 @@ function renderInstallStudentHub() {
           <article class="install-instruction-card">
             <div class="install-instruction-icon">🍎</div>
             <h3>iPhone / iPad</h3>
-            <ol><li>Open StudentHub in Safari.</li><li>Tap <strong>Share</strong>.</li><li>Tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol>
+            <ol><li>Open MedPath in Safari.</li><li>Tap <strong>Share</strong>.</li><li>Tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol>
           </article>
           <article class="install-instruction-card">
             <div class="install-instruction-icon">🤖</div>
             <h3>Android</h3>
-            <ol><li>Open StudentHub in your browser.</li><li>Open the browser menu.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home Screen</strong>.</li><li>Confirm.</li></ol>
+            <ol><li>Open MedPath in your browser.</li><li>Open the browser menu.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home Screen</strong>.</li><li>Confirm.</li></ol>
           </article>
         </div>
         <div class="install-instructions-grid install-desktop-grid">
           <article class="install-instruction-card">
             <div class="install-instruction-icon">💻</div>
             <h3>Windows / Mac / Chromebook</h3>
-            <ol><li>Open StudentHub in Chrome or Edge.</li><li>Look for the install icon in the address bar, or open the browser menu.</li><li>Choose <strong>Install StudentHub</strong> or <strong>Install page as app</strong>.</li><li>Confirm the install prompt.</li></ol>
+            <ol><li>Open MedPath in Chrome or Edge.</li><li>Look for the install icon in the address bar, or open the browser menu.</li><li>Choose <strong>Install MedPath</strong> or <strong>Install page as app</strong>.</li><li>Confirm the install prompt.</li></ol>
           </article>
           <article class="install-instruction-card">
             <div class="install-instruction-icon">🔄</div>
-            <h3>Keep StudentHub Updated</h3>
-            <p>StudentHub checks for updated app files through your browser. After an update, reload the app to use the newest version.</p>
+            <h3>Keep MedPath Updated</h3>
+            <p>MedPath checks for updated app files through your browser. After an update, reload the app to use the newest version.</p>
             <div class="install-update-actions">
               <button type="button" class="secondary-button" id="check-app-updates">Check for Updates</button>
               <span id="app-update-status" class="install-update-status" role="status" aria-live="polite">Version v1.0.0</span>
@@ -2210,7 +2210,7 @@ function renderInstallStudentHub() {
         </div>
         <div class="install-note">
           <strong>What you get</strong>
-          <span>Quick Home Screen access in an app-style window, using your existing StudentHub account and class data.</span>
+          <span>Quick Home Screen access in an app-style window, using your existing MedPath account and class data.</span>
         </div>
         <section class="install-whats-new">
           <div>
@@ -2218,7 +2218,7 @@ function renderInstallStudentHub() {
             <h3>What’s New · v1.0.0</h3>
           </div>
           <ul>
-            <li>StudentHub home and student tools in one place.</li>
+            <li>MedPath home and student tools in one place.</li>
             <li>Account sign-in and password reset flows.</li>
             <li>Care Team messaging and notifications.</li>
             <li>Installable app experience on supported devices.</li>
@@ -2226,9 +2226,9 @@ function renderInstallStudentHub() {
           <details class="install-help">
             <summary>Need help installing?</summary>
             <p><strong>On iPhone or iPad:</strong> use Safari, tap Share, choose Add to Home Screen, then tap Add. If you don’t see the option, scroll through the Share menu.</p>
-            <p><strong>On Android:</strong> open StudentHub in Chrome, tap the three-dot menu, then choose Install app or Add to Home Screen.</p>
+            <p><strong>On Android:</strong> open MedPath in Chrome, tap the three-dot menu, then choose Install app or Add to Home Screen.</p>
             <p><strong>On a computer:</strong> use Chrome or Edge and look for the install icon near the address bar or the Install option in the browser menu.</p>
-            <p>If installation is unavailable, you can still use StudentHub in your browser.</p>
+            <p>If installation is unavailable, you can still use MedPath in your browser.</p>
           </details>
         </section>
       </section>
@@ -2265,13 +2265,13 @@ function attachInstallPageEvents() {
       updateStatus.textContent = "Checking for updates…";
       try {
         if (!("serviceWorker" in navigator)) {
-          updateStatus.textContent = "Your browser updates StudentHub when you reopen it.";
+          updateStatus.textContent = "Your browser updates MedPath when you reopen it.";
           return;
         }
         const registration = await navigator.serviceWorker.getRegistration("./");
         if (!registration) {
           await navigator.serviceWorker.register("./sw.js");
-          updateStatus.textContent = "Update support is now enabled. Reload StudentHub and check again.";
+          updateStatus.textContent = "Update support is now enabled. Reload MedPath and check again.";
           return;
         }
         registration.addEventListener("updatefound", () => {
@@ -2280,7 +2280,7 @@ function attachInstallPageEvents() {
           worker.addEventListener("statechange", () => {
             if (worker.state === "installed" && navigator.serviceWorker.controller) {
               updateStatus.textContent = "A new version is ready. Reload to finish updating.";
-              updateButton.textContent = "Reload StudentHub";
+              updateButton.textContent = "Reload MedPath";
               updateButton.dataset.reload = "true";
             }
           });
@@ -2288,13 +2288,13 @@ function attachInstallPageEvents() {
         await registration.update();
         if (registration.waiting) {
           updateStatus.textContent = "A new version is ready. Reload to finish updating.";
-          updateButton.textContent = "Reload StudentHub";
+          updateButton.textContent = "Reload MedPath";
           updateButton.dataset.reload = "true";
         } else if (updateButton.dataset.reload !== "true") {
-          updateStatus.textContent = "Check complete. If app files changed, your browser will refresh them; reopen StudentHub if needed.";
+          updateStatus.textContent = "Check complete. If app files changed, your browser will refresh them; reopen MedPath if needed.";
         }
       } catch (error) {
-        console.error("StudentHub update check failed:", error);
+        console.error("MedPath update check failed:", error);
         updateStatus.textContent = "Couldn’t check right now. Check your connection and try again.";
       } finally {
         updateButton.disabled = false;
@@ -2333,7 +2333,7 @@ function renderTopbar() {
       <div class="topbar-actions">
 
         <button class="topbar-theme-button" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme"><span class="theme-sun">☼</span><span class="theme-moon">☾</span></button>
-        <button class="topbar-search-button" id="topbar-search-button" title="Search StudentHub" aria-label="Search StudentHub" type="button">${iconSvg("search")} <span>Search</span></button>
+        <button class="topbar-search-button" id="topbar-search-button" title="Search MedPath" aria-label="Search MedPath" type="button">${iconSvg("search")} <span>Search</span></button>
 
         <button
           class="topbar-icon-button"
@@ -2495,7 +2495,7 @@ function getPageTitle() {
     gradebook: "Detailed Gradebook",
     analytics: "Performance Analytics",
     reports: "Reports & Calculations",
-    install: "Install StudentHub",
+    install: "Install MedPath",
     profile: "My Profile",
     account: "Account",
     search: "Search"
@@ -2503,7 +2503,7 @@ function getPageTitle() {
 
   return (
     titles[state.currentPage] ||
-    "StudentHub"
+    "MedPath"
   );
 }
 
@@ -2757,7 +2757,7 @@ function renderPageContent() {
       return renderAcademicReports();
 
     case "install":
-      return renderInstallStudentHub();
+      return renderInstallMedPath();
 
     case "profile":
       return renderProfile();
@@ -3053,7 +3053,7 @@ function attachLearningEngineEvents() {
   }));
 }
 
-function renderCourseCatalog(){return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">LEARN WITHOUT LIMITS</span><h1>Course Catalog</h1><p>Explore learning pathways across the healthcare community.</p></div><div class="catalog-intro-mark">${iconSvg("catalog",30)}</div></div><div class="catalog-availability-note"><span class="catalog-availability-dot"></span><div><strong>Start learning today</strong><p>The current live learning workspace is the existing CNA program. Other pathways are previews while their courses are being developed.</p></div></div><div class="catalog-toolbar"><label class="catalog-search-wrap">${iconSvg("search",18)}<input id="catalog-search" type="search" placeholder="Search roles, professions, or pathways..." aria-label="Search healthcare pathways"><button id="catalog-search-clear" class="catalog-search-clear" type="button" aria-label="Clear search" hidden>${iconSvg("close",16)}</button></label></div><div class="catalog-filters" role="group" aria-label="Filter pathways"><button class="catalog-filter active" type="button" data-filter="all" aria-pressed="true">All pathways</button><button class="catalog-filter" type="button" data-filter="nursing" aria-pressed="false">Nursing</button><button class="catalog-filter" type="button" data-filter="ems" aria-pressed="false">Emergency services</button><button class="catalog-filter" type="button" data-filter="allied" aria-pressed="false">Allied health</button><button class="catalog-filter" type="button" data-filter="diagnostics" aria-pressed="false">Diagnostics</button><button class="catalog-filter" type="button" data-filter="rehab" aria-pressed="false">Rehabilitation</button><button class="catalog-filter" type="button" data-filter="professional" aria-pressed="false">Professional development</button></div><div class="catalog-results-heading"><div><span class="eyebrow">DISCOVER YOUR DIRECTION</span><h2>Healthcare learning pathways</h2></div><span id="catalog-result-count" aria-live="polite">8 pathways</span></div><div class="pathway-grid" id="pathway-grid">${STUDENTHUB_PATHWAYS.map(renderPathwayCard).join("")}</div><div class="catalog-no-results" id="catalog-no-results" hidden><span>${iconSvg("search",24)}</span><h3>No pathways found</h3><p>Try another search term or choose a different category.</p><button class="secondary-button" id="catalog-reset" type="button">Clear filters</button></div><p class="catalog-footnote">Pathway previews show areas StudentHub is designed to support. Course availability depends on published learning content; no enrollment, completion, or credential is implied.</p></section>`;}
+function renderCourseCatalog(){return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">LEARN WITHOUT LIMITS</span><h1>Course Catalog</h1><p>Explore learning pathways across the healthcare community.</p></div><div class="catalog-intro-mark">${iconSvg("catalog",30)}</div></div><div class="catalog-availability-note"><span class="catalog-availability-dot"></span><div><strong>Start learning today</strong><p>The current live learning workspace is the existing CNA program. Other pathways are previews while their courses are being developed.</p></div></div><div class="catalog-toolbar"><label class="catalog-search-wrap">${iconSvg("search",18)}<input id="catalog-search" type="search" placeholder="Search roles, professions, or pathways..." aria-label="Search healthcare pathways"><button id="catalog-search-clear" class="catalog-search-clear" type="button" aria-label="Clear search" hidden>${iconSvg("close",16)}</button></label></div><div class="catalog-filters" role="group" aria-label="Filter pathways"><button class="catalog-filter active" type="button" data-filter="all" aria-pressed="true">All pathways</button><button class="catalog-filter" type="button" data-filter="nursing" aria-pressed="false">Nursing</button><button class="catalog-filter" type="button" data-filter="ems" aria-pressed="false">Emergency services</button><button class="catalog-filter" type="button" data-filter="allied" aria-pressed="false">Allied health</button><button class="catalog-filter" type="button" data-filter="diagnostics" aria-pressed="false">Diagnostics</button><button class="catalog-filter" type="button" data-filter="rehab" aria-pressed="false">Rehabilitation</button><button class="catalog-filter" type="button" data-filter="professional" aria-pressed="false">Professional development</button></div><div class="catalog-results-heading"><div><span class="eyebrow">DISCOVER YOUR DIRECTION</span><h2>Healthcare learning pathways</h2></div><span id="catalog-result-count" aria-live="polite">8 pathways</span></div><div class="pathway-grid" id="pathway-grid">${STUDENTHUB_PATHWAYS.map(renderPathwayCard).join("")}</div><div class="catalog-no-results" id="catalog-no-results" hidden><span>${iconSvg("search",24)}</span><h3>No pathways found</h3><p>Try another search term or choose a different category.</p><button class="secondary-button" id="catalog-reset" type="button">Clear filters</button></div><p class="catalog-footnote">Pathway previews show areas MedPath is designed to support. Course availability depends on published learning content; no enrollment, completion, or credential is implied.</p></section>`;}
 function renderPathwayCard(p){return `<article class="pathway-card" data-category="${p.category}" data-search="${escapeHtml((p.title+" "+p.subtitle+" "+p.roles+" "+p.detail).toLowerCase())}"><div class="pathway-card-top"><span class="pathway-icon">${p.icon}</span><span class="pathway-status ${p.available?"available":""}">${p.available?"CNA learning available":"Pathway preview"}</span></div><h3>${escapeHtml(p.title)}</h3><p>${escapeHtml(p.subtitle)}</p><div class="pathway-roles">${escapeHtml(p.roles)}</div><div class="pathway-card-bottom">${p.available?'<button class="pathway-action" type="button" data-open-course="cna-foundations">Explore CNA course <span>→</span></button><button class="pathway-action secondary" type="button" data-open-cna>Open chapter tracker <span>→</span></button>':'<button class="pathway-action secondary" type="button" data-pathway-preview="'+p.id+'" aria-expanded="false">Explore pathway <span>→</span></button>'}</div><div class="pathway-detail" id="pathway-detail-${p.id}" hidden>${escapeHtml(p.detail)}</div></article>`;}
 function attachCatalogEvents(){const grid=$("#pathway-grid");if(!grid)return;const search=$("#catalog-search");const clearSearch=$("#catalog-search-clear");const noResults=$("#catalog-no-results");const count=$("#catalog-result-count");let filter="all";const update=()=>{const q=(search?.value||"").trim().toLowerCase();let n=0;grid.querySelectorAll(".pathway-card").forEach(card=>{const show=(filter==="all"||card.dataset.category===filter)&&(!q||card.dataset.search.includes(q));card.hidden=!show;if(show)n++;});if(count)count.textContent=n+" of "+STUDENTHUB_PATHWAYS.length+" pathways";if(noResults)noResults.hidden=n!==0;if(clearSearch)clearSearch.hidden=!q;};const setFilter=(next)=>{filter=next;document.querySelectorAll("[data-filter]").forEach(btn=>{const active=btn.dataset.filter===filter;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active));});update();};search?.addEventListener("input",update);clearSearch?.addEventListener("click",()=>{if(search)search.value="";search?.focus();update();});document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>setFilter(btn.dataset.filter)));$("#catalog-reset")?.addEventListener("click",()=>{if(search)search.value="";setFilter("all");});grid.querySelectorAll("[data-open-course]").forEach(btn=>btn.addEventListener("click",()=>{state.currentCourseId=btn.dataset.openCourse||"cna-foundations";navigate("course-detail");}));grid.querySelectorAll("[data-open-cna]").forEach(btn=>btn.addEventListener("click",()=>navigate("chapter-tracker")));grid.querySelectorAll("[data-pathway-preview]").forEach(btn=>btn.addEventListener("click",()=>{const detail=grid.querySelector("#pathway-detail-"+btn.dataset.pathway);if(detail){detail.hidden=!detail.hidden;btn.setAttribute("aria-expanded",String(!detail.hidden));btn.innerHTML=detail.hidden?'Explore pathway <span>→</span>':'Close preview <span>↑</span>';}}));}
 function renderMyLearning() {
@@ -3081,12 +3081,12 @@ function renderMyLearning() {
     <div class="my-learning-section-heading"><div><span class="eyebrow">YOUR ACTIVE PATHWAY</span><h2>${escapeHtml(course.title)}</h2></div><button class="my-learning-subtle-link" type="button" data-open-course="cna-foundations">Open full course →</button></div>
     <div class="my-learning-module-grid">${moduleCards}</div>
     <section class="my-learning-lesson-panel"><div class="my-learning-section-heading"><div><span class="eyebrow">YOUR CHECKLIST</span><h2>Lesson progress</h2></div><span class="my-learning-progress-label">${progress.completed}/${progress.total} done</span></div><div class="my-learning-lesson-list">${lessons.map((lesson,index)=>{const done=state.courseProgress.includes(lesson.id);return `<button type="button" class="my-learning-lesson-row" data-open-lesson="${lesson.id}"><span class="my-learning-lesson-state ${done?"is-done":""}">${done?"✓":String(index+1).padStart(2,"0")}</span><span class="my-learning-lesson-copy"><strong>${escapeHtml(lesson.title)}</strong><small>${escapeHtml(lesson.moduleTitle)} · ${lesson.minutes} min</small></span><span class="my-learning-lesson-status">${done?"Review lesson":"Start lesson"} →</span></button>`;}).join("")}</div></section>
-    ${classes.length?`<section class="my-learning-classes"><div class="my-learning-section-heading"><div><span class="eyebrow">EXISTING CLASS WORKSPACES</span><h2>Class learning</h2></div></div><div class="my-learning-list">${classes.map(c=>`<article class="my-learning-card"><span class="pathway-icon">${iconSvg("book",22)}</span><div><h3>${escapeHtml(c.name||c.title||"Healthcare class")}</h3><p>Existing StudentHub class workspace</p></div><button type="button" class="pathway-action" data-page="chapter-tracker">Open chapter tracker →</button></article>`).join("")}</div></section>`:""}
+    ${classes.length?`<section class="my-learning-classes"><div class="my-learning-section-heading"><div><span class="eyebrow">EXISTING CLASS WORKSPACES</span><h2>Class learning</h2></div></div><div class="my-learning-list">${classes.map(c=>`<article class="my-learning-card"><span class="pathway-icon">${iconSvg("book",22)}</span><div><h3>${escapeHtml(c.name||c.title||"Healthcare class")}</h3><p>Existing MedPath class workspace</p></div><button type="button" class="pathway-action" data-page="chapter-tracker">Open chapter tracker →</button></article>`).join("")}</div></section>`:""}
     <div class="my-learning-footer"><span>${iconSvg("info",16)}</span><p>Course progress is currently saved in this browser on this device. Cloud synchronization will be added after the learning-progress database and security policies are verified.</p><button type="button" data-page="catalog">Explore more pathways →</button></div>
   </section>`;
 }
-function renderAssessmentsHub(){return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">PRACTICE · PREPARE · GROW</span><h1>Assessments & Practice</h1><p>Build confidence with the study and assessment tools already available in StudentHub.</p></div><div class="catalog-intro-mark">${iconSvg("assessments",30)}</div></div><div class="learning-tool-grid"><button class="learning-tool-card" type="button" data-page="quiz-maker"><span>${iconSvg("quiz-maker",24)}</span><strong>Quiz Maker</strong><small>Create and practice with question sets.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="flashcards"><span>${iconSvg("flashcards",24)}</span><strong>Flashcards</strong><small>Review concepts with study decks.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="chapter-tracker"><span>${iconSvg("chapter-tracker",24)}</span><strong>Chapter Tracker</strong><small>Track progress through your current class material.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="gradebook"><span>${iconSvg("gradebook",24)}</span><strong>Gradebook</strong><small>Review scores recorded in your existing class.</small><em>Open tool →</em></button></div><p class="catalog-footnote">Assessment tools and recorded scores depend on the classes and content available to your account.</p></section>`;}
-function renderCredentialsHub(){return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">PROFESSIONAL GROWTH</span><h1>Credentials & Continuing Education</h1><p>A home for learning completions, professional development, and future renewal support.</p></div><div class="catalog-intro-mark">${iconSvg("credentials",30)}</div></div><div class="credentials-info-panel"><span>${iconSvg("credentials",30)}</span><div><h2>Build your professional learning record</h2><p>StudentHub is being expanded to support course completion records and continuing education workflows across healthcare professions.</p><p>Accreditation, CE approval, and credential issuance will only be displayed when formally verified and supported.</p></div></div><div class="learning-tool-grid"><button class="learning-tool-card" type="button" data-page="my-learning"><span>${iconSvg("book",24)}</span><strong>Course completions</strong><small>Find your available learning in My Learning.</small><em>View My Learning →</em></button><button class="learning-tool-card" type="button" data-page="profile"><span>${iconSvg("profile",24)}</span><strong>Professional profile</strong><small>Review your profile and learning identity.</small><em>View profile →</em></button></div></section>`;}
+function renderAssessmentsHub(){return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">PRACTICE · PREPARE · GROW</span><h1>Assessments & Practice</h1><p>Build confidence with the study and assessment tools already available in MedPath.</p></div><div class="catalog-intro-mark">${iconSvg("assessments",30)}</div></div><div class="learning-tool-grid"><button class="learning-tool-card" type="button" data-page="quiz-maker"><span>${iconSvg("quiz-maker",24)}</span><strong>Quiz Maker</strong><small>Create and practice with question sets.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="flashcards"><span>${iconSvg("flashcards",24)}</span><strong>Flashcards</strong><small>Review concepts with study decks.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="chapter-tracker"><span>${iconSvg("chapter-tracker",24)}</span><strong>Chapter Tracker</strong><small>Track progress through your current class material.</small><em>Open tool →</em></button><button class="learning-tool-card" type="button" data-page="gradebook"><span>${iconSvg("gradebook",24)}</span><strong>Gradebook</strong><small>Review scores recorded in your existing class.</small><em>Open tool →</em></button></div><p class="catalog-footnote">Assessment tools and recorded scores depend on the classes and content available to your account.</p></section>`;}
+function renderCredentialsHub(){return `<section class="page learning-platform-page"><div class="platform-page-intro"><div><span class="eyebrow">PROFESSIONAL GROWTH</span><h1>Credentials & Continuing Education</h1><p>A home for learning completions, professional development, and future renewal support.</p></div><div class="catalog-intro-mark">${iconSvg("credentials",30)}</div></div><div class="credentials-info-panel"><span>${iconSvg("credentials",30)}</span><div><h2>Build your professional learning record</h2><p>MedPath is being expanded to support course completion records and continuing education workflows across healthcare professions.</p><p>Accreditation, CE approval, and credential issuance will only be displayed when formally verified and supported.</p></div></div><div class="learning-tool-grid"><button class="learning-tool-card" type="button" data-page="my-learning"><span>${iconSvg("book",24)}</span><strong>Course completions</strong><small>Find your available learning in My Learning.</small><em>View My Learning →</em></button><button class="learning-tool-card" type="button" data-page="profile"><span>${iconSvg("profile",24)}</span><strong>Professional profile</strong><small>Review your profile and learning identity.</small><em>View profile →</em></button></div></section>`;}
 /* =========================================================
    HOME
    ========================================================= */
@@ -3110,7 +3110,7 @@ function renderHome() {
         <div class="home-hero-art" aria-hidden="true"><div class="home-orbit home-orbit-one"></div><div class="home-orbit home-orbit-two"></div><img src="assets/studenthub-mark.svg" alt=""><span class="home-art-plus">+</span></div>
         <div class="home-hero-glow" aria-hidden="true"></div>
       </section>
-      <div class="home-section-heading"><div><span class="eyebrow">A QUICK LOOK</span><h2>Your overview</h2></div><span class="home-section-caption">A snapshot of your StudentHub activity</span></div>
+      <div class="home-section-heading"><div><span class="eyebrow">A QUICK LOOK</span><h2>Your overview</h2></div><span class="home-section-caption">A snapshot of your MedPath activity</span></div>
       <section class="home-metric-grid" aria-label="Academic overview">
         <article class="home-metric-card metric-teal"><span class="home-metric-icon">${iconSvg("progress",22)}</span><div><span>Overall average</span><strong>${average}</strong><small>${tests ? "Based on recorded scores" : "Your scores will appear here"}</small></div></article>
         <article class="home-metric-card metric-blue"><span class="home-metric-icon">${iconSvg("gradebook",22)}</span><div><span>Grade point average</span><strong>${gpa}</strong><small>${tests ? "Calculated from recorded scores" : "Ready when you are"}</small></div></article>
@@ -5304,7 +5304,7 @@ async function sendCareMessage(content) {
 
     if (membershipReadError) {
       console.error("Conversation membership check failed:", membershipReadError);
-      showMessage("StudentHub couldn't verify your Care Team membership. Refresh and try again.", "error");
+      showMessage("MedPath couldn't verify your Care Team membership. Refresh and try again.", "error");
       return false;
     }
 
@@ -7170,7 +7170,7 @@ function renderChapterTracker() {
           </h1>
 
           <p>
-            Track your CNA chapter test scores. StudentHub keeps each program's curriculum separate so more programs can be added later.
+            Track your CNA chapter test scores. MedPath keeps each program's curriculum separate so more programs can be added later.
           </p>
 
         </div>
@@ -7924,7 +7924,7 @@ function printAcademicReport() {
   const reportWindow = window.open("", "_blank");
 
   if (!reportWindow) {
-    showMessage("Your browser blocked the report window. Allow pop-ups for StudentHub and try again.");
+    showMessage("Your browser blocked the report window. Allow pop-ups for MedPath and try again.");
     return;
   }
 
@@ -7944,7 +7944,7 @@ function printAcademicReport() {
   reportWindow.document.open();
   reportWindow.document.write(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StudentHub Academic Report</title>
+<title>MedPath Academic Report</title>
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f3f6f9;margin:0;padding:20px}
 main{max-width:950px;margin:0 auto;background:#fff;padding:28px;border-radius:12px;box-shadow:0 2px 12px #10203018}
@@ -7954,7 +7954,7 @@ h1{margin:0 0 5px;color:#12334a}h2{margin:28px 0 10px;color:#12334a;font-size:18
 @media(max-width:600px){body{padding:10px}main{padding:16px}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}table{min-width:560px}}
 @media print{body{padding:0;background:white}main{max-width:none;padding:0;box-shadow:none;border-radius:0}.actions{display:none}h2{break-after:avoid}tr{break-inside:avoid}table{font-size:10pt}.table-wrap{overflow:visible}}
 </style></head><body><main>
-<h1>StudentHub Academic Report</h1><p class="muted">${escapeHtml(currentClass ? getClassLabel(currentClass) : "All classes")} · Generated ${escapeHtml(new Date().toLocaleString())}</p>
+<h1>MedPath Academic Report</h1><p class="muted">${escapeHtml(currentClass ? getClassLabel(currentClass) : "All classes")} · Generated ${escapeHtml(new Date().toLocaleString())}</p>
 <div class="actions"><button type="button" onclick="window.print()">Print this report</button><button type="button" onclick="window.close()">Close report</button><p class="muted">If the print dialog does not open automatically, tap “Print this report.” On iPhone, you can also use Share and choose Print.</p></div>
 <div class="summary">
 <div class="metric"><span>Overall Average</span><strong>${metrics.average == null ? "—" : metrics.average.toFixed(2) + "%"}</strong></div>
@@ -8222,7 +8222,7 @@ function renderAcademicReports() {
         <article class="panel report-method-card"><div class="report-card-icon">↗</div><h3>Score consistency</h3><p>A variability-based indicator of how close recorded scores are to one another. It is not a grade or GPA.</p><div class="report-formula">${m.consistency == null ? "Need at least two scores" : m.consistency.toFixed(1) + "% consistency indicator"}</div></article>
       </div>
       <section class="panel report-records-panel"><div class="panel-header"><div><span class="panel-icon">▤</span><h2>Included assessments</h2></div><span class="panel-caption">${m.totalTests} saved</span></div><div class="report-record-list">${m.scores.length ? m.scores.map(s => `<div class="report-record"><div><strong>Chapter ${escapeHtml(s.chapter_number ?? "—")}</strong><small>${escapeHtml(s.chapter_title || "Assessment")} · ${escapeHtml(formatDate(s.test_date))}</small></div><strong>${Number(s.score).toFixed(2)}%</strong></div>`).join("") : '<div class="empty-state compact"><p>No saved assessments to report yet.</p></div>'}</div></section>
-      <p class="report-disclaimer">StudentHub calculations are a personal progress aid. Your school's official grading policy determines your final course grade.</p>
+      <p class="report-disclaimer">MedPath calculations are a personal progress aid. Your school's official grading policy determines your final course grade.</p>
     </section>`;
 }
 
@@ -8332,7 +8332,7 @@ function renderNotificationPage() {
   return '<section class="page">' +
     '<div class="page-header notification-page-header">' +
       '<div><p class="eyebrow">STUDENTHUB</p><h1>Notifications</h1>' +
-      '<p>Stay up to date with your StudentHub activity.</p></div>' +
+      '<p>Stay up to date with your MedPath activity.</p></div>' +
       '<div class="notification-page-actions"><button class="secondary-button" id="mark-all-notifications-read" type="button"' +
         (unread ? '' : ' disabled') + '>✓ Mark All Read</button></div>' +
     '</div>' +
@@ -8350,7 +8350,7 @@ function renderNotificationPage() {
 
 function renderNotificationCenterList() {
   if (!state.notifications.length) {
-    return '<div class="empty-state"><div class="empty-icon">🔔</div><h2>You\'re all caught up</h2><p>New StudentHub activity will appear here.</p></div>';
+    return '<div class="empty-state"><div class="empty-icon">🔔</div><h2>You\'re all caught up</h2><p>New MedPath activity will appear here.</p></div>';
   }
   return '<div class="notification-center-list">' + state.notifications.map((notification) =>
     '<article class="notification-center-item ' + (notification.read ? '' : 'unread') + '">' +
@@ -8667,12 +8667,12 @@ async function saveProfile(event) {
   }
 }
 
-function renderSearch(){return '<section class="page"><div class="page-header"><p class="eyebrow">STUDENTHUB SEARCH</p><h1>Search</h1><p>Find classmates, messages, assignments, calendar events, chapters, and feed posts.</p></div><section class="panel search-panel"><div class="global-search-box"><span>🔎</span><input id="global-search-input" class="text-input" type="search" placeholder="Search StudentHub..."/><button id="global-search-clear" class="secondary-button" type="button">Clear</button></div><div class="search-hint">Search is limited to information your account can access.</div></section><section id="search-results-panel">'+renderSearchResults()+'</section></section>';}
+function renderSearch(){return '<section class="page"><div class="page-header"><p class="eyebrow">STUDENTHUB SEARCH</p><h1>Search</h1><p>Find classmates, messages, assignments, calendar events, chapters, and feed posts.</p></div><section class="panel search-panel"><div class="global-search-box"><span>🔎</span><input id="global-search-input" class="text-input" type="search" placeholder="Search MedPath..."/><button id="global-search-clear" class="secondary-button" type="button">Clear</button></div><div class="search-hint">Search is limited to information your account can access.</div></section><section id="search-results-panel">'+renderSearchResults()+'</section></section>';}
 function renderSearchResults(){if(!state.searchQuery.trim())return '<section class="panel search-empty-state"><h2>Start searching</h2><p>Try a classmate, assignment, chapter, event, or message.</p></section>';if(!state.searchResults.length)return '<section class="panel search-empty-state"><h2>No results found</h2><p>Try a different keyword.</p></section>';return '<div class="search-result-summary"><strong>'+state.searchResults.length+'</strong> result(s)</div><div class="search-results-grid">'+state.searchResults.map(function(x){return '<button class="search-result-item" type="button" data-search-type="'+escapeHtml(x.type)+'" data-search-id="'+escapeHtml(x.id||'')+'"><span class="search-result-icon">'+escapeHtml(x.icon||'🔎')+'</span><span class="search-result-content"><strong>'+escapeHtml(x.title||'Result')+'</strong><small>'+escapeHtml(x.subtitle||'')+'</small><span>'+escapeHtml(x.preview||'')+'</span></span><span>›</span></button>';}).join('')+'</div>';}
 function searchText(){return Array.from(arguments).filter(Boolean).join(' ').toLowerCase();}
 async function loadSearchClassmates(){if(!supabaseClient||!state.user)return [];const r=await supabaseClient.from('profiles').select('id,display_name,full_name,bio').neq('id',state.user.id).limit(100);if(r.error)return [];return r.data||[];}
 async function buildSearchResults(q){q=q.trim().toLowerCase();if(!q)return [];const people=await loadSearchClassmates();const r=[];people.forEach(function(x){if(searchText(x.display_name,x.full_name,x.bio).includes(q))r.push({type:'classmate',id:x.id,title:x.display_name||x.full_name||'Classmate',subtitle:'CNA Classmate',preview:x.bio||'Start a private message.',icon:'👤'});});state.assignments.forEach(function(x){if(searchText(x.title,x.description,x.status).includes(q))r.push({type:'assignment',id:x.id,title:x.title,subtitle:'Due '+formatDate(x.due_date),preview:x.description||'',icon:'📝'});});state.calendarEvents.forEach(function(x){if(searchText(x.title,x.description,x.location,x.event_type).includes(q))r.push({type:'calendar',id:x.id,title:x.title,subtitle:formatDate(x.start_time||x.event_date),preview:x.description||x.location||'',icon:'📅'});});state.chapters.forEach(function(x){if(searchText(x.title,x.name,x.chapter_title,x.description,x.chapter_number).includes(q))r.push({type:'chapter',id:x.id,title:x.title||x.name||('Chapter '+(x.chapter_number||'')),subtitle:'Chapter '+(x.chapter_number||''),preview:x.description||'',icon:'📖'});});state.feedPosts.forEach(function(x){if(searchText(x.title,x.content,x.body,x.message).includes(q))r.push({type:'feed',id:x.id,title:x.title||'Main Feed Post',subtitle:formatDateTime(x.created_at),preview:x.content||x.body||x.message||'',icon:'📰'});});state.careMessages.forEach(function(x){if(searchText(x.content,x.message).includes(q))r.push({type:'message',id:x.id,title:'The Care Team',subtitle:formatDateTime(x.created_at),preview:x.content||x.message||'',icon:'💬'});});return r.slice(0,100);}
-async function hydrateSearch(){const container=$('#page-container');if(!container)return;container.innerHTML=renderSearch();const input=$('#global-search-input');input?.focus();const run=async function(){state.searchQuery=input?.value||'';const p=$('#search-results-panel');if(!p)return;if(!state.searchQuery.trim()){state.searchResults=[];p.innerHTML=renderSearchResults();return;}p.innerHTML='<section class="panel search-loading"><p>Searching StudentHub...</p></section>';state.searchResults=await buildSearchResults(state.searchQuery);p.innerHTML=renderSearchResults();attachSearchResultEvents();};input?.addEventListener('input',run);$('#global-search-clear')?.addEventListener('click',function(){if(input)input.value='';state.searchQuery='';state.searchResults=[];input?.focus();const p=$('#search-results-panel');if(p)p.innerHTML=renderSearchResults();});}
+async function hydrateSearch(){const container=$('#page-container');if(!container)return;container.innerHTML=renderSearch();const input=$('#global-search-input');input?.focus();const run=async function(){state.searchQuery=input?.value||'';const p=$('#search-results-panel');if(!p)return;if(!state.searchQuery.trim()){state.searchResults=[];p.innerHTML=renderSearchResults();return;}p.innerHTML='<section class="panel search-loading"><p>Searching MedPath...</p></section>';state.searchResults=await buildSearchResults(state.searchQuery);p.innerHTML=renderSearchResults();attachSearchResultEvents();};input?.addEventListener('input',run);$('#global-search-clear')?.addEventListener('click',function(){if(input)input.value='';state.searchQuery='';state.searchResults=[];input?.focus();const p=$('#search-results-panel');if(p)p.innerHTML=renderSearchResults();});}
 function attachSearchResultEvents(){document.querySelectorAll('[data-search-type]').forEach(function(b){b.addEventListener('click',async function(){const t=b.dataset.searchType,id=b.dataset.searchId;if(t==='classmate')await startDirectMessage(id);else if(t==='assignment')await navigate('assignments');else if(t==='calendar')await navigate('calendar');else if(t==='feed')await navigate('home');else if(t==='chapter')await navigate('chapter-tracker');else await navigate('care-team');});});}
 
 /* =========================================================
@@ -8699,7 +8699,7 @@ function renderAccount() {
       <div class="page-header">
         <p class="eyebrow">ACCOUNT</p>
         <h1>Account & Settings</h1>
-        <p>Manage your profile, security, notifications, privacy, and StudentHub preferences.</p>
+        <p>Manage your profile, security, notifications, privacy, and MedPath preferences.</p>
       </div>
 
       <div class="settings-grid">
@@ -8797,7 +8797,7 @@ function renderAccount() {
           <div class="appearance-setting">
             <div>
               <strong>Theme</strong>
-              <span>Choose how StudentHub looks on this device.</span>
+              <span>Choose how MedPath looks on this device.</span>
             </div>
             <button class="secondary-button" id="settings-theme-button" type="button">
               ${document.documentElement.dataset.theme === "light" ? "☀️ Light" : "🌙 Dark"}
@@ -9063,7 +9063,7 @@ async function exportMyData() {
     // Give Safari and iOS browsers time to begin the download before releasing the blob URL.
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-    showMessage("Your StudentHub data export is ready.");
+    showMessage("Your MedPath data export is ready.");
   } catch (error) {
     console.error("Data export error:", error);
     showMessage(error?.message || "Unable to export your data.", "error");
@@ -9307,7 +9307,7 @@ function renderPlaceholderPage(
         </h2>
 
         <p>
-          This area is ready for StudentHub.
+          This area is ready for MedPath.
         </p>
 
       </div>
@@ -9383,7 +9383,7 @@ async function startAuthenticatedApp() {
 
   try {
     showLoading(
-      "Loading your StudentHub..."
+      "Loading your MedPath..."
     );
 
     state.user =
@@ -9464,7 +9464,7 @@ async function startApp() {
 
   } catch (error) {
     console.error(
-      "StudentHub startup error:",
+      "MedPath startup error:",
       error
     );
 
@@ -9550,7 +9550,7 @@ window.addEventListener(
   "error",
   (event) => {
     console.error(
-      "StudentHub runtime error:",
+      "MedPath runtime error:",
       event.error ||
       event.message
     );
@@ -9561,7 +9561,7 @@ window.addEventListener(
   "unhandledrejection",
   (event) => {
     console.error(
-      "StudentHub unhandled promise rejection:",
+      "MedPath unhandled promise rejection:",
       event.reason
     );
   }
@@ -9574,7 +9574,7 @@ function toggleTheme() {
   try {
     localStorage.setItem("studenthub-theme", nextTheme);
   } catch (error) {
-    console.warn("StudentHub could not save the theme preference:", error);
+    console.warn("MedPath could not save the theme preference:", error);
   }
   return nextTheme;
 }
@@ -9589,7 +9589,7 @@ function toggleTheme() {
     const storedTheme = localStorage.getItem("studenthub-theme");
     if (storedTheme === "light" || storedTheme === "dark") savedTheme = storedTheme;
   } catch (error) {
-    console.warn("StudentHub could not restore the theme preference:", error);
+    console.warn("MedPath could not restore the theme preference:", error);
   }
   document.documentElement.dataset.theme = savedTheme;
 })();
